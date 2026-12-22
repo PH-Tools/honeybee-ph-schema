@@ -1,7 +1,14 @@
 {
   "records": [
     {
-      "runtime_version": "unbound",
+      "format_version": 1,
+      "runtime_version": "1.x",
+      "schema_version": "0.1.0",
+      "status": "exact-match"
+    },
+    {
+      "format_version": 2,
+      "runtime_version": "2.x",
       "schema_version": "0.1.0",
       "status": "exact-match"
     }

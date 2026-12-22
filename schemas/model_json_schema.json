@@ -1,130 +1,2165 @@
 {
   "$defs": {
-    "PhApertureProperties": {
+    "HbjsonModelV1": {
       "additionalProperties": true,
+      "description": "Format 1 (Honeybee-PH 1.x): each HB Room or Building Segment embeds what it uses.",
       "properties": {
+        "properties": {
+          "$ref": "#/$defs/ModelPropertiesV1"
+        },
+        "rooms": {
+          "items": {
+            "$ref": "#/$defs/RoomV1"
+          },
+          "title": "Rooms",
+          "type": "array"
+        }
+      },
+      "required": [
+        "properties"
+      ],
+      "title": "HbjsonModelV1",
+      "type": "object"
+    },
+    "HbjsonModelV2": {
+      "additionalProperties": true,
+      "description": "Format 2 (Honeybee-PH 2.x): the Model defines each shared object once, and HB Rooms link to it.",
+      "properties": {
+        "properties": {
+          "$ref": "#/$defs/ModelPropertiesV2"
+        },
+        "rooms": {
+          "items": {
+            "$ref": "#/$defs/RoomV2"
+          },
+          "title": "Rooms",
+          "type": "array"
+        }
+      },
+      "required": [
+        "properties"
+      ],
+      "title": "HbjsonModelV2",
+      "type": "object"
+    },
+    "ModelPhHvacPropertiesV1": {
+      "additionalProperties": true,
+      "description": "An HB Model's 'ph_hvac' properties in format 1. The HB Rooms hold everything.",
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "ventilation_systems"
+            ]
+          },
+          {
+            "required": [
+              "hot_water_systems"
+            ]
+          },
+          {
+            "required": [
+              "heating_systems"
+            ]
+          },
+          {
+            "required": [
+              "heat_pump_systems"
+            ]
+          },
+          {
+            "required": [
+              "exhaust_vent_devices"
+            ]
+          },
+          {
+            "required": [
+              "supportive_devices"
+            ]
+          },
+          {
+            "required": [
+              "renewable_devices"
+            ]
+          }
+        ]
+      },
+      "properties": {
+        "format_version": {
+          "default": null,
+          "description": "Format 1 files do not have this key.",
+          "title": "Format Version",
+          "type": "null"
+        },
         "type": {
-          "default": "PhApertureProperties",
+          "enum": [
+            "ModelPhHvacProperties",
+            "ModelPhHvacPropertiesAbridged"
+          ],
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "ModelPhHvacPropertiesV1",
+      "type": "object"
+    },
+    "ModelPhHvacPropertiesV2": {
+      "additionalProperties": true,
+      "description": "An HB Model's 'ph_hvac' properties in format 2: each system or device is defined here, once.",
+      "properties": {
+        "exhaust_vent_devices": {
+          "items": {
+            "$ref": "#/$defs/PhExhaustVentDevice"
+          },
+          "title": "Exhaust Vent Devices",
+          "type": "array"
+        },
+        "format_version": {
+          "const": 2,
+          "enum": [
+            2
+          ],
+          "title": "Format Version",
+          "type": "integer"
+        },
+        "heat_pump_systems": {
+          "items": {
+            "$ref": "#/$defs/PhHeatPumpSystem"
+          },
+          "title": "Heat Pump Systems",
+          "type": "array"
+        },
+        "heating_systems": {
+          "items": {
+            "$ref": "#/$defs/PhHeatingSystem"
+          },
+          "title": "Heating Systems",
+          "type": "array"
+        },
+        "hot_water_systems": {
+          "items": {
+            "$ref": "#/$defs/PhHotWaterSystem"
+          },
+          "title": "Hot Water Systems",
+          "type": "array"
+        },
+        "renewable_devices": {
+          "items": {
+            "$ref": "#/$defs/PhRenewableDevice"
+          },
+          "title": "Renewable Devices",
+          "type": "array"
+        },
+        "supportive_devices": {
+          "items": {
+            "$ref": "#/$defs/PhSupportiveDevice"
+          },
+          "title": "Supportive Devices",
+          "type": "array"
+        },
+        "type": {
+          "enum": [
+            "ModelPhHvacProperties",
+            "ModelPhHvacPropertiesAbridged"
+          ],
           "title": "Type",
           "type": "string"
         },
-        "window_type_id": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Window Type Id"
+        "ventilation_systems": {
+          "items": {
+            "$ref": "#/$defs/PhVentilationSystem"
+          },
+          "title": "Ventilation Systems",
+          "type": "array"
         }
       },
-      "title": "PhApertureProperties",
+      "required": [
+        "type",
+        "format_version",
+        "ventilation_systems",
+        "hot_water_systems",
+        "heating_systems",
+        "heat_pump_systems",
+        "exhaust_vent_devices",
+        "supportive_devices",
+        "renewable_devices"
+      ],
+      "title": "ModelPhHvacPropertiesV2",
       "type": "object"
     },
-    "PhCertification": {
+    "ModelPhPropertiesV1": {
       "additionalProperties": true,
-      "description": "Certification shape used by PHI/Phius payloads.",
+      "description": "An HB Model's 'ph' properties in format 1 (Honeybee-PH 1.x).",
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "building_segments"
+            ]
+          },
+          {
+            "required": [
+              "thermal_bridge_collections"
+            ]
+          },
+          {
+            "required": [
+              "thermal_bridges"
+            ]
+          },
+          {
+            "required": [
+              "foundations"
+            ]
+          }
+        ]
+      },
       "properties": {
-        "program_name": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Program Name"
+        "bldg_segments": {
+          "items": {
+            "$ref": "#/$defs/PhBuildingSegmentV1"
+          },
+          "title": "Bldg Segments",
+          "type": "array"
         },
-        "standard": {
+        "format_version": {
+          "default": null,
+          "description": "Format 1 files do not have this key.",
+          "title": "Format Version",
+          "type": "null"
+        },
+        "id_num": {
           "anyOf": [
             {
-              "enum": [
-                "PHI",
-                "PHIUS",
-                "ENERPHIT",
-                "NONE"
-              ],
-              "type": "string"
+              "type": "integer"
             },
             {
               "type": "null"
             }
           ],
           "default": null,
-          "title": "Standard"
-        }
-      },
-      "title": "PhCertification",
-      "type": "object"
-    },
-    "PhEnergyProperties": {
-      "additionalProperties": true,
-      "description": "Placeholder envelope for PH-Energy schema contract.",
-      "properties": {
-        "type": {
-          "default": "PhEnergyProperties",
-          "title": "Type",
-          "type": "string"
-        }
-      },
-      "title": "PhEnergyProperties",
-      "type": "object"
-    },
-    "PhFaceProperties": {
-      "additionalProperties": true,
-      "properties": {
-        "assembly_id": {
+          "title": "Id Num"
+        },
+        "team": {
           "anyOf": [
             {
-              "type": "string"
+              "type": "object"
             },
             {
               "type": "null"
             }
           ],
           "default": null,
-          "title": "Assembly Id"
+          "title": "Team"
         },
         "type": {
-          "default": "PhFaceProperties",
+          "enum": [
+            "ModelPhProperties",
+            "ModelPhPropertiesAbridged"
+          ],
           "title": "Type",
           "type": "string"
         }
       },
-      "title": "PhFaceProperties",
+      "required": [
+        "type",
+        "bldg_segments"
+      ],
+      "title": "ModelPhPropertiesV1",
       "type": "object"
     },
-    "PhHvacProperties": {
+    "ModelPhPropertiesV2": {
       "additionalProperties": true,
-      "description": "Placeholder envelope for PH-HVAC schema contract.",
-      "properties": {
-        "type": {
-          "default": "PhHvacProperties",
-          "title": "Type",
-          "type": "string"
-        }
+      "description": "An HB Model's 'ph' properties in format 2: each shared object is defined here, once.",
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "bldg_segments"
+            ]
+          }
+        ]
       },
-      "title": "PhHvacProperties",
-      "type": "object"
-    },
-    "PhRoomProperties": {
-      "additionalProperties": true,
       "properties": {
-        "certification": {
+        "building_segments": {
+          "items": {
+            "$ref": "#/$defs/PhBuildingSegmentV2"
+          },
+          "title": "Building Segments",
+          "type": "array"
+        },
+        "format_version": {
+          "const": 2,
+          "enum": [
+            2
+          ],
+          "title": "Format Version",
+          "type": "integer"
+        },
+        "foundations": {
+          "items": {
+            "$ref": "#/$defs/PhFoundation"
+          },
+          "title": "Foundations",
+          "type": "array"
+        },
+        "id_num": {
           "anyOf": [
             {
-              "$ref": "#/$defs/PhCertification"
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id Num"
+        },
+        "team": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Team"
+        },
+        "thermal_bridge_collections": {
+          "items": {
+            "$ref": "#/$defs/PhThermalBridgeCollection"
+          },
+          "title": "Thermal Bridge Collections",
+          "type": "array"
+        },
+        "thermal_bridges": {
+          "items": {
+            "$ref": "#/$defs/PhThermalBridge"
+          },
+          "title": "Thermal Bridges",
+          "type": "array"
+        },
+        "type": {
+          "enum": [
+            "ModelPhProperties",
+            "ModelPhPropertiesAbridged"
+          ],
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "format_version",
+        "building_segments",
+        "thermal_bridge_collections",
+        "thermal_bridges",
+        "foundations"
+      ],
+      "title": "ModelPhPropertiesV2",
+      "type": "object"
+    },
+    "ModelPropertiesV1": {
+      "additionalProperties": true,
+      "properties": {
+        "ph": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ModelPhPropertiesV1"
             },
             {
               "type": "null"
             }
           ],
           "default": null
+        },
+        "ph_hvac": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ModelPhHvacPropertiesV1"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "ModelPropertiesV1",
+      "type": "object"
+    },
+    "ModelPropertiesV2": {
+      "additionalProperties": true,
+      "anyOf": [
+        {
+          "properties": {
+            "ph": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "ph"
+          ]
+        },
+        {
+          "properties": {
+            "ph_hvac": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "ph_hvac"
+          ]
+        }
+      ],
+      "description": "Honeybee can export a chosen set of extensions, so a file may have only one of the two.",
+      "properties": {
+        "ph": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ModelPhPropertiesV2"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "ph_hvac": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ModelPhHvacPropertiesV2"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "ModelPropertiesV2",
+      "type": "object"
+    },
+    "PhBuildingSegmentV1": {
+      "additionalProperties": true,
+      "description": "A format 1 Building Segment, which stores the Thermal Bridges of all its HB Rooms.",
+      "properties": {
+        "co2e_factors": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Co2E Factors"
+        },
+        "display_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Display Name"
+        },
+        "identifier": {
+          "minLength": 1,
+          "title": "Identifier",
+          "type": "string"
+        },
+        "is_certified": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Is Certified"
+        },
+        "mech_room_temp": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Degrees C",
+          "title": "Mech Room Temp"
+        },
+        "non_combustible_materials": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Non Combustible Materials"
+        },
+        "num_dwelling_units": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Num Dwelling Units"
+        },
+        "num_floor_levels": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Num Floor Levels"
+        },
+        "phi_certification": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Phi Certification"
+        },
+        "phius_certification": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Phius Certification"
+        },
+        "set_points": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Set Points"
+        },
+        "site": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Site"
+        },
+        "source_energy_factors": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Energy Factors"
+        },
+        "summer_ventilation": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Summer Ventilation"
+        },
+        "thermal_bridges": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "$ref": "#/$defs/PhThermalBridge"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Thermal Bridges by identifier.",
+          "title": "Thermal Bridges"
+        },
+        "user_data": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "User Data"
+        },
+        "wind_exposure_type": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wind Exposure Type"
+        }
+      },
+      "required": [
+        "identifier"
+      ],
+      "title": "PhBuildingSegmentV1",
+      "type": "object"
+    },
+    "PhBuildingSegmentV2": {
+      "additionalProperties": true,
+      "description": "A format 2 Building Segment. Its HB Rooms link to their own Thermal Bridges.",
+      "properties": {
+        "co2e_factors": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Co2E Factors"
+        },
+        "display_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Display Name"
+        },
+        "identifier": {
+          "minLength": 1,
+          "title": "Identifier",
+          "type": "string"
+        },
+        "is_certified": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Is Certified"
+        },
+        "mech_room_temp": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Degrees C",
+          "title": "Mech Room Temp"
+        },
+        "non_combustible_materials": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Non Combustible Materials"
+        },
+        "num_dwelling_units": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Num Dwelling Units"
+        },
+        "num_floor_levels": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Num Floor Levels"
+        },
+        "phi_certification": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Phi Certification"
+        },
+        "phius_certification": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Phius Certification"
+        },
+        "set_points": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Set Points"
+        },
+        "site": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Site"
+        },
+        "source_energy_factors": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Energy Factors"
+        },
+        "summer_ventilation": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Summer Ventilation"
+        },
+        "thermal_bridges": {
+          "anyOf": [
+            {
+              "maxProperties": 0,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Format 2 does not write this key. Only an empty one is read.",
+          "title": "Thermal Bridges"
+        },
+        "user_data": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "User Data"
+        },
+        "wind_exposure_type": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wind Exposure Type"
+        }
+      },
+      "required": [
+        "identifier"
+      ],
+      "title": "PhBuildingSegmentV2",
+      "type": "object"
+    },
+    "PhExhaustVentDevice": {
+      "additionalProperties": true,
+      "description": "An Exhaust Ventilator.",
+      "properties": {
+        "annual_runtime_minutes": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Annual Runtime Minutes"
+        },
+        "device_class_name": {
+          "description": "Such as 'ExhaustVentDryer'.",
+          "title": "Device Class Name",
+          "type": "string"
+        },
+        "display_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Display Name"
+        },
+        "exhaust_flow_rate_m3s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exhaust Flow Rate M3S"
+        },
+        "identifier": {
+          "minLength": 1,
+          "title": "Identifier",
+          "type": "string"
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quantity"
+        },
+        "user_data": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "User Data"
+        }
+      },
+      "required": [
+        "identifier",
+        "device_class_name"
+      ],
+      "title": "PhExhaustVentDevice",
+      "type": "object"
+    },
+    "PhFoundation": {
+      "additionalProperties": true,
+      "description": "A Foundation. The other fields depend on the type.",
+      "properties": {
+        "display_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Display Name"
+        },
+        "foundation_type_value": {
+          "description": "Such as '3-SLAB_ON_GRADE' or '5-NONE'.",
+          "title": "Foundation Type Value",
+          "type": "string"
+        },
+        "identifier": {
+          "minLength": 1,
+          "title": "Identifier",
+          "type": "string"
+        },
+        "user_data": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "User Data"
+        }
+      },
+      "required": [
+        "identifier",
+        "foundation_type_value"
+      ],
+      "title": "PhFoundation",
+      "type": "object"
+    },
+    "PhHeatPumpSystem": {
+      "additionalProperties": true,
+      "description": "A Heat Pump System. The other fields depend on the type.",
+      "properties": {
+        "cooling_params": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cooling Params"
+        },
+        "display_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Display Name"
+        },
+        "heat_pump_class_name": {
+          "description": "Such as 'PhHeatPumpAnnual'.",
+          "title": "Heat Pump Class Name",
+          "type": "string"
+        },
+        "identifier": {
+          "minLength": 1,
+          "title": "Identifier",
+          "type": "string"
+        },
+        "percent_coverage": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fraction, 0 to 1.",
+          "title": "Percent Coverage"
+        },
+        "user_data": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "User Data"
+        }
+      },
+      "required": [
+        "identifier",
+        "heat_pump_class_name"
+      ],
+      "title": "PhHeatPumpSystem",
+      "type": "object"
+    },
+    "PhHeatingSystem": {
+      "additionalProperties": true,
+      "description": "A Heating System other than a heat pump. The other fields depend on the type.",
+      "properties": {
+        "display_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Display Name"
+        },
+        "heating_type": {
+          "description": "Such as 'PhHeatingDirectElectric'.",
+          "title": "Heating Type",
+          "type": "string"
+        },
+        "identifier": {
+          "minLength": 1,
+          "title": "Identifier",
+          "type": "string"
+        },
+        "percent_coverage": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fraction, 0 to 1.",
+          "title": "Percent Coverage"
+        },
+        "user_data": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "User Data"
+        }
+      },
+      "required": [
+        "identifier",
+        "heating_type"
+      ],
+      "title": "PhHeatingSystem",
+      "type": "object"
+    },
+    "PhHotWaterSystem": {
+      "additionalProperties": true,
+      "description": "A Hot Water System. Heaters and piping are stored by identifier.",
+      "properties": {
+        "display_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Display Name"
+        },
+        "distribution_piping": {
+          "additionalProperties": {
+            "type": "object"
+          },
+          "title": "Distribution Piping",
+          "type": "object"
+        },
+        "heaters": {
+          "additionalProperties": {
+            "type": "object"
+          },
+          "title": "Heaters",
+          "type": "object"
+        },
+        "identifier": {
+          "minLength": 1,
+          "title": "Identifier",
+          "type": "string"
+        },
+        "number_tap_points": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Number Tap Points"
+        },
+        "recirc_hours": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recirc Hours"
+        },
+        "recirc_piping": {
+          "additionalProperties": {
+            "type": "object"
+          },
+          "title": "Recirc Piping",
+          "type": "object"
+        },
+        "recirc_temp": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Degrees C",
+          "title": "Recirc Temp"
+        },
+        "tank_1": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tank 1"
+        },
+        "tank_2": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tank 2"
+        },
+        "tank_buffer": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tank Buffer"
+        },
+        "tank_solar": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tank Solar"
+        },
+        "type": {
+          "enum": [
+            "PhHvacHotWaterSystemPh",
+            "PhHvacHotWaterSystemAbridged"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "user_data": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "User Data"
+        }
+      },
+      "required": [
+        "identifier",
+        "type"
+      ],
+      "title": "PhHotWaterSystem",
+      "type": "object"
+    },
+    "PhRenewableDevice": {
+      "additionalProperties": true,
+      "description": "A Renewable Energy Device, such as a PV array.",
+      "properties": {
+        "array_size": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "kW",
+          "title": "Array Size"
+        },
+        "device_typename": {
+          "description": "Such as 'PhPhotovoltaicDevice'.",
+          "title": "Device Typename",
+          "type": "string"
+        },
+        "display_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Display Name"
+        },
+        "identifier": {
+          "minLength": 1,
+          "title": "Identifier",
+          "type": "string"
+        },
+        "location_type": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Location Type"
+        },
+        "offsite_utilization_type": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Offsite Utilization Type"
+        },
+        "onsite_utilization_type": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Onsite Utilization Type"
+        },
+        "percent_coverage": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Percent Coverage"
+        },
+        "photovoltaic_renewable_energy": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "kWh per year",
+          "title": "Photovoltaic Renewable Energy"
+        },
+        "user_data": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "User Data"
+        },
+        "utilization_factor": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Utilization Factor"
+        }
+      },
+      "required": [
+        "identifier",
+        "device_typename"
+      ],
+      "title": "PhRenewableDevice",
+      "type": "object"
+    },
+    "PhSpace": {
+      "additionalProperties": true,
+      "description": "A PH Space, stored on its HB Room in both formats.",
+      "properties": {
+        "identifier": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Early 1.x files lack it.",
+          "title": "Identifier"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "number": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Number"
+        },
+        "properties": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Properties"
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quantity"
+        },
+        "volumes": {
+          "items": {
+            "type": "object"
+          },
+          "title": "Volumes",
+          "type": "array"
+        },
+        "wufi_type": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wufi Type"
+        }
+      },
+      "title": "PhSpace",
+      "type": "object"
+    },
+    "PhSupportiveDevice": {
+      "additionalProperties": true,
+      "description": "A Supportive Device.",
+      "properties": {
+        "annual_period_operation_khrs": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Annual Period Operation Khrs"
+        },
+        "device_class_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Device Class Name"
+        },
+        "device_type": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Device Type"
+        },
+        "display_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Display Name"
+        },
+        "identifier": {
+          "minLength": 1,
+          "title": "Identifier",
+          "type": "string"
+        },
+        "ihg_usage_profile": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ihg Usage Profile"
+        },
+        "ihg_utilization_factor": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ihg Utilization Factor"
+        },
+        "in_conditioned_space": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "In Conditioned Space"
+        },
+        "norm_energy_demand_W": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Norm Energy Demand W"
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quantity"
+        },
+        "user_data": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "User Data"
+        }
+      },
+      "required": [
+        "identifier"
+      ],
+      "title": "PhSupportiveDevice",
+      "type": "object"
+    },
+    "PhThermalBridge": {
+      "additionalProperties": true,
+      "description": "One Thermal Bridge run.",
+      "properties": {
+        "display_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Display Name"
+        },
+        "fRsi_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Frsi Value"
+        },
+        "geometry": {
+          "description": "A ladybug_geometry LineSegment3D or Polyline3D.",
+          "title": "Geometry",
+          "type": "object"
+        },
+        "identifier": {
+          "minLength": 1,
+          "title": "Identifier",
+          "type": "string"
+        },
+        "is_interior_pipe": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Is Interior Pipe"
+        },
+        "psi_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "W/mK",
+          "title": "Psi Value"
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quantity"
+        },
+        "user_data": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "User Data"
+        }
+      },
+      "required": [
+        "identifier",
+        "geometry"
+      ],
+      "title": "PhThermalBridge",
+      "type": "object"
+    },
+    "PhThermalBridgeCollection": {
+      "additionalProperties": true,
+      "description": "The Thermal Bridges assigned to one or more HB Rooms, by identifier.",
+      "properties": {
+        "identifier": {
+          "minLength": 1,
+          "title": "Identifier",
+          "type": "string"
+        },
+        "thermal_bridge_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Thermal Bridge Ids",
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "identifier",
+        "thermal_bridge_ids"
+      ],
+      "title": "PhThermalBridgeCollection",
+      "type": "object"
+    },
+    "PhVentilationSystem": {
+      "additionalProperties": true,
+      "description": "A Ventilation System: one ventilator and its ducts.",
+      "properties": {
+        "display_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Display Name"
+        },
+        "exhaust_ducting": {
+          "items": {
+            "type": "object"
+          },
+          "title": "Exhaust Ducting",
+          "type": "array"
+        },
+        "identifier": {
+          "minLength": 1,
+          "title": "Identifier",
+          "type": "string"
+        },
+        "supply_ducting": {
+          "items": {
+            "type": "object"
+          },
+          "title": "Supply Ducting",
+          "type": "array"
+        },
+        "sys_type": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sys Type"
+        },
+        "user_data": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "User Data"
+        },
+        "ventilation_unit": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ventilation Unit"
+        }
+      },
+      "required": [
+        "identifier"
+      ],
+      "title": "PhVentilationSystem",
+      "type": "object"
+    },
+    "RoomPhHvacPropertiesV1": {
+      "additionalProperties": true,
+      "description": "An HB Room's 'ph_hvac' properties in a format 1 HB Model, with a full copy of each system.",
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "ventilation_system_id"
+            ]
+          },
+          {
+            "required": [
+              "hot_water_system_id"
+            ]
+          },
+          {
+            "required": [
+              "heating_system_ids"
+            ]
+          },
+          {
+            "required": [
+              "heat_pump_system_ids"
+            ]
+          },
+          {
+            "required": [
+              "exhaust_vent_device_ids"
+            ]
+          },
+          {
+            "required": [
+              "supportive_device_ids"
+            ]
+          },
+          {
+            "required": [
+              "renewable_device_ids"
+            ]
+          }
+        ]
+      },
+      "properties": {
+        "exhaust_vent_devices": {
+          "items": {
+            "$ref": "#/$defs/PhExhaustVentDevice"
+          },
+          "title": "Exhaust Vent Devices",
+          "type": "array"
+        },
+        "heat_pump_systems": {
+          "items": {
+            "$ref": "#/$defs/PhHeatPumpSystem"
+          },
+          "title": "Heat Pump Systems",
+          "type": "array"
+        },
+        "heating_systems": {
+          "items": {
+            "$ref": "#/$defs/PhHeatingSystem"
+          },
+          "title": "Heating Systems",
+          "type": "array"
+        },
+        "hot_water_system": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PhHotWaterSystem"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "id_num": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id Num"
+        },
+        "renewable_devices": {
+          "items": {
+            "$ref": "#/$defs/PhRenewableDevice"
+          },
+          "title": "Renewable Devices",
+          "type": "array"
+        },
+        "supportive_devices": {
+          "items": {
+            "$ref": "#/$defs/PhSupportiveDevice"
+          },
+          "title": "Supportive Devices",
+          "type": "array"
+        },
+        "type": {
+          "enum": [
+            "RoomPhHvacPropertiesAbridged",
+            "RoomPhHvacProperties"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "ventilation_system": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PhVentilationSystem"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "RoomPhHvacPropertiesV1",
+      "type": "object"
+    },
+    "RoomPhHvacPropertiesV2": {
+      "additionalProperties": true,
+      "description": "An HB Room's 'ph_hvac' properties in a format 2 HB Model: links to the Model's definitions.",
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "ventilation_system"
+            ]
+          },
+          {
+            "required": [
+              "hot_water_system"
+            ]
+          },
+          {
+            "required": [
+              "heating_systems"
+            ]
+          },
+          {
+            "required": [
+              "heat_pump_systems"
+            ]
+          },
+          {
+            "required": [
+              "exhaust_vent_devices"
+            ]
+          },
+          {
+            "required": [
+              "supportive_devices"
+            ]
+          },
+          {
+            "required": [
+              "renewable_devices"
+            ]
+          }
+        ]
+      },
+      "properties": {
+        "exhaust_vent_device_ids": {
+          "description": "In the Model's 'exhaust_vent_devices'.",
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Exhaust Vent Device Ids",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "heat_pump_system_ids": {
+          "description": "In the Model's 'heat_pump_systems'.",
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Heat Pump System Ids",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "heating_system_ids": {
+          "description": "In the Model's 'heating_systems'.",
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Heating System Ids",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "hot_water_system_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "In the Model's 'hot_water_systems'. Null for none.",
+          "title": "Hot Water System Id"
+        },
+        "id_num": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id Num"
+        },
+        "renewable_device_ids": {
+          "description": "In the Model's 'renewable_devices'.",
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Renewable Device Ids",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "supportive_device_ids": {
+          "description": "In the Model's 'supportive_devices'.",
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Supportive Device Ids",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "type": {
+          "const": "RoomPhHvacPropertiesAbridged",
+          "enum": [
+            "RoomPhHvacPropertiesAbridged"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "ventilation_system_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "In the Model's 'ventilation_systems'. Null for none.",
+          "title": "Ventilation System Id"
+        }
+      },
+      "required": [
+        "type",
+        "ventilation_system_id",
+        "hot_water_system_id",
+        "heating_system_ids",
+        "heat_pump_system_ids",
+        "exhaust_vent_device_ids",
+        "supportive_device_ids",
+        "renewable_device_ids"
+      ],
+      "title": "RoomPhHvacPropertiesV2",
+      "type": "object"
+    },
+    "RoomPhPropertiesV1": {
+      "additionalProperties": true,
+      "description": "An HB Room's 'ph' properties in a format 1 HB Model, with its Foundations embedded.",
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "ph_foundation_ids"
+            ]
+          },
+          {
+            "required": [
+              "thermal_bridge_collection_id"
+            ]
+          },
+          {
+            "required": [
+              "thermal_bridge_collection"
+            ]
+          }
+        ]
+      },
+      "properties": {
+        "ph_bldg_segment_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ph Bldg Segment Id"
+        },
+        "ph_foundations": {
+          "items": {
+            "$ref": "#/$defs/PhFoundation"
+          },
+          "title": "Ph Foundations",
+          "type": "array"
         },
         "spaces": {
           "items": {
@@ -133,32 +2168,7 @@
           "title": "Spaces",
           "type": "array"
         },
-        "type": {
-          "default": "PhRoomProperties",
-          "title": "Type",
-          "type": "string"
-        }
-      },
-      "title": "PhRoomProperties",
-      "type": "object"
-    },
-    "PhSpace": {
-      "additionalProperties": true,
-      "description": "Minimal PH space payload envelope for contract-first evolution.",
-      "properties": {
-        "icfa": {
-          "anyOf": [
-            {
-              "type": "number"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Icfa"
-        },
-        "id": {
+        "specific_heat_capacity": {
           "anyOf": [
             {
               "type": "string"
@@ -168,9 +2178,9 @@
             }
           ],
           "default": null,
-          "title": "Id"
+          "title": "Specific Heat Capacity"
         },
-        "tfa": {
+        "specific_heat_capacity_wh_m2k": {
           "anyOf": [
             {
               "type": "number"
@@ -180,84 +2190,217 @@
             }
           ],
           "default": null,
-          "title": "Tfa"
+          "title": "Specific Heat Capacity Wh M2K"
         },
-        "volume": {
-          "anyOf": [
-            {
-              "type": "number"
-            },
-            {
-              "type": "null"
-            }
+        "type": {
+          "enum": [
+            "RoomPhPropertiesAbridged",
+            "RoomPhProperties"
           ],
-          "default": null,
-          "title": "Volume"
+          "title": "Type",
+          "type": "string"
         }
       },
-      "title": "PhSpace",
+      "required": [
+        "type"
+      ],
+      "title": "RoomPhPropertiesV1",
+      "type": "object"
+    },
+    "RoomPhPropertiesV2": {
+      "additionalProperties": true,
+      "description": "An HB Room's 'ph' properties in a format 2 HB Model: links to the Model's definitions.",
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "ph_bldg_segment"
+            ]
+          },
+          {
+            "required": [
+              "ph_foundations"
+            ]
+          },
+          {
+            "required": [
+              "thermal_bridge_collection"
+            ]
+          }
+        ]
+      },
+      "properties": {
+        "ph_bldg_segment_id": {
+          "description": "In the Model's 'building_segments'.",
+          "minLength": 1,
+          "title": "Ph Bldg Segment Id",
+          "type": "string"
+        },
+        "ph_foundation_ids": {
+          "description": "In the Model's 'foundations'.",
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Ph Foundation Ids",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "spaces": {
+          "items": {
+            "$ref": "#/$defs/PhSpace"
+          },
+          "title": "Spaces",
+          "type": "array"
+        },
+        "specific_heat_capacity": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Specific Heat Capacity"
+        },
+        "specific_heat_capacity_wh_m2k": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Specific Heat Capacity Wh M2K"
+        },
+        "thermal_bridge_collection_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "In the Model's 'thermal_bridge_collections'. Null for no Thermal Bridges.",
+          "title": "Thermal Bridge Collection Id"
+        },
+        "type": {
+          "const": "RoomPhPropertiesAbridged",
+          "enum": [
+            "RoomPhPropertiesAbridged"
+          ],
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "ph_bldg_segment_id",
+        "ph_foundation_ids",
+        "thermal_bridge_collection_id"
+      ],
+      "title": "RoomPhPropertiesV2",
+      "type": "object"
+    },
+    "RoomPropertiesV1": {
+      "additionalProperties": true,
+      "properties": {
+        "ph": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RoomPhPropertiesV1"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "ph_hvac": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RoomPhHvacPropertiesV1"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "RoomPropertiesV1",
+      "type": "object"
+    },
+    "RoomPropertiesV2": {
+      "additionalProperties": true,
+      "properties": {
+        "ph": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RoomPhPropertiesV2"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "ph_hvac": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RoomPhHvacPropertiesV2"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "RoomPropertiesV2",
+      "type": "object"
+    },
+    "RoomV1": {
+      "additionalProperties": true,
+      "properties": {
+        "properties": {
+          "$ref": "#/$defs/RoomPropertiesV1"
+        }
+      },
+      "required": [
+        "properties"
+      ],
+      "title": "RoomV1",
+      "type": "object"
+    },
+    "RoomV2": {
+      "additionalProperties": true,
+      "properties": {
+        "properties": {
+          "$ref": "#/$defs/RoomPropertiesV2"
+        }
+      },
+      "required": [
+        "properties"
+      ],
+      "title": "RoomV2",
       "type": "object"
     }
   },
-  "additionalProperties": true,
-  "description": "Top-level extension payload mapping used in HBJSON properties.",
-  "properties": {
-    "aperture": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/PhApertureProperties"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "default": null
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/HbjsonModelV1"
     },
-    "energy": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/PhEnergyProperties"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "default": null
-    },
-    "face": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/PhFaceProperties"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "default": null
-    },
-    "hvac": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/PhHvacProperties"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "default": null
-    },
-    "room": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/PhRoomProperties"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "default": null
+    {
+      "$ref": "#/$defs/HbjsonModelV2"
     }
-  },
-  "title": "PhModelEnvelope",
-  "type": "object"
+  ],
+  "title": "HbjsonModel"
 }

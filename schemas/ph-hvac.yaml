@@ -5,13 +5,679 @@ info:
 paths: {}
 components:
   schemas:
-    PhHvacProperties:
+    ModelPhHvacPropertiesV1:
       additionalProperties: true
-      description: Placeholder envelope for PH-HVAC schema contract.
+      description: An HB Model's 'ph_hvac' properties in format 1. The HB Rooms hold
+        everything.
+      not:
+        anyOf:
+        - required:
+          - ventilation_systems
+        - required:
+          - hot_water_systems
+        - required:
+          - heating_systems
+        - required:
+          - heat_pump_systems
+        - required:
+          - exhaust_vent_devices
+        - required:
+          - supportive_devices
+        - required:
+          - renewable_devices
       properties:
         type:
-          default: PhHvacProperties
+          enum:
+          - ModelPhHvacProperties
+          - ModelPhHvacPropertiesAbridged
           title: Type
           type: string
-      title: PhHvacProperties
+        format_version:
+          default: null
+          description: Format 1 files do not have this key.
+          title: Format Version
+          type: 'null'
+      required:
+      - type
+      title: ModelPhHvacPropertiesV1
+      type: object
+    ModelPhHvacPropertiesV2:
+      additionalProperties: true
+      description: 'An HB Model''s ''ph_hvac'' properties in format 2: each system
+        or device is defined here, once.'
+      properties:
+        type:
+          enum:
+          - ModelPhHvacProperties
+          - ModelPhHvacPropertiesAbridged
+          title: Type
+          type: string
+        format_version:
+          const: 2
+          enum:
+          - 2
+          title: Format Version
+          type: integer
+        ventilation_systems:
+          items:
+            $ref: '#/components/schemas/PhVentilationSystem'
+          title: Ventilation Systems
+          type: array
+        hot_water_systems:
+          items:
+            $ref: '#/components/schemas/PhHotWaterSystem'
+          title: Hot Water Systems
+          type: array
+        heating_systems:
+          items:
+            $ref: '#/components/schemas/PhHeatingSystem'
+          title: Heating Systems
+          type: array
+        heat_pump_systems:
+          items:
+            $ref: '#/components/schemas/PhHeatPumpSystem'
+          title: Heat Pump Systems
+          type: array
+        exhaust_vent_devices:
+          items:
+            $ref: '#/components/schemas/PhExhaustVentDevice'
+          title: Exhaust Vent Devices
+          type: array
+        supportive_devices:
+          items:
+            $ref: '#/components/schemas/PhSupportiveDevice'
+          title: Supportive Devices
+          type: array
+        renewable_devices:
+          items:
+            $ref: '#/components/schemas/PhRenewableDevice'
+          title: Renewable Devices
+          type: array
+      required:
+      - type
+      - format_version
+      - ventilation_systems
+      - hot_water_systems
+      - heating_systems
+      - heat_pump_systems
+      - exhaust_vent_devices
+      - supportive_devices
+      - renewable_devices
+      title: ModelPhHvacPropertiesV2
+      type: object
+    PhExhaustVentDevice:
+      additionalProperties: true
+      description: An Exhaust Ventilator.
+      properties:
+        identifier:
+          minLength: 1
+          title: Identifier
+          type: string
+        display_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          default: null
+          title: Display Name
+        user_data:
+          anyOf:
+          - type: object
+          - type: 'null'
+          default: null
+          title: User Data
+        device_class_name:
+          description: Such as 'ExhaustVentDryer'.
+          title: Device Class Name
+          type: string
+        quantity:
+          anyOf:
+          - type: number
+          - type: 'null'
+          default: null
+          title: Quantity
+        annual_runtime_minutes:
+          anyOf:
+          - type: number
+          - type: 'null'
+          default: null
+          title: Annual Runtime Minutes
+        exhaust_flow_rate_m3s:
+          anyOf:
+          - type: number
+          - type: 'null'
+          default: null
+          title: Exhaust Flow Rate M3S
+      required:
+      - identifier
+      - device_class_name
+      title: PhExhaustVentDevice
+      type: object
+    PhHeatPumpSystem:
+      additionalProperties: true
+      description: A Heat Pump System. The other fields depend on the type.
+      properties:
+        identifier:
+          minLength: 1
+          title: Identifier
+          type: string
+        display_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          default: null
+          title: Display Name
+        user_data:
+          anyOf:
+          - type: object
+          - type: 'null'
+          default: null
+          title: User Data
+        heat_pump_class_name:
+          description: Such as 'PhHeatPumpAnnual'.
+          title: Heat Pump Class Name
+          type: string
+        percent_coverage:
+          anyOf:
+          - type: number
+          - type: 'null'
+          default: null
+          description: Fraction, 0 to 1.
+          title: Percent Coverage
+        cooling_params:
+          anyOf:
+          - type: object
+          - type: 'null'
+          default: null
+          title: Cooling Params
+      required:
+      - identifier
+      - heat_pump_class_name
+      title: PhHeatPumpSystem
+      type: object
+    PhHeatingSystem:
+      additionalProperties: true
+      description: A Heating System other than a heat pump. The other fields depend
+        on the type.
+      properties:
+        identifier:
+          minLength: 1
+          title: Identifier
+          type: string
+        display_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          default: null
+          title: Display Name
+        user_data:
+          anyOf:
+          - type: object
+          - type: 'null'
+          default: null
+          title: User Data
+        heating_type:
+          description: Such as 'PhHeatingDirectElectric'.
+          title: Heating Type
+          type: string
+        percent_coverage:
+          anyOf:
+          - type: number
+          - type: 'null'
+          default: null
+          description: Fraction, 0 to 1.
+          title: Percent Coverage
+      required:
+      - identifier
+      - heating_type
+      title: PhHeatingSystem
+      type: object
+    PhHotWaterSystem:
+      additionalProperties: true
+      description: A Hot Water System. Heaters and piping are stored by identifier.
+      properties:
+        identifier:
+          minLength: 1
+          title: Identifier
+          type: string
+        display_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          default: null
+          title: Display Name
+        user_data:
+          anyOf:
+          - type: object
+          - type: 'null'
+          default: null
+          title: User Data
+        type:
+          enum:
+          - PhHvacHotWaterSystemPh
+          - PhHvacHotWaterSystemAbridged
+          title: Type
+          type: string
+        tank_1:
+          anyOf:
+          - type: object
+          - type: 'null'
+          default: null
+          title: Tank 1
+        tank_2:
+          anyOf:
+          - type: object
+          - type: 'null'
+          default: null
+          title: Tank 2
+        tank_buffer:
+          anyOf:
+          - type: object
+          - type: 'null'
+          default: null
+          title: Tank Buffer
+        tank_solar:
+          anyOf:
+          - type: object
+          - type: 'null'
+          default: null
+          title: Tank Solar
+        heaters:
+          additionalProperties:
+            type: object
+          title: Heaters
+          type: object
+        distribution_piping:
+          additionalProperties:
+            type: object
+          title: Distribution Piping
+          type: object
+        recirc_piping:
+          additionalProperties:
+            type: object
+          title: Recirc Piping
+          type: object
+        number_tap_points:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          default: null
+          title: Number Tap Points
+        recirc_temp:
+          anyOf:
+          - type: number
+          - type: 'null'
+          default: null
+          description: Degrees C
+          title: Recirc Temp
+        recirc_hours:
+          anyOf:
+          - type: number
+          - type: 'null'
+          default: null
+          title: Recirc Hours
+      required:
+      - identifier
+      - type
+      title: PhHotWaterSystem
+      type: object
+    PhRenewableDevice:
+      additionalProperties: true
+      description: A Renewable Energy Device, such as a PV array.
+      properties:
+        identifier:
+          minLength: 1
+          title: Identifier
+          type: string
+        display_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          default: null
+          title: Display Name
+        user_data:
+          anyOf:
+          - type: object
+          - type: 'null'
+          default: null
+          title: User Data
+        device_typename:
+          description: Such as 'PhPhotovoltaicDevice'.
+          title: Device Typename
+          type: string
+        percent_coverage:
+          anyOf:
+          - type: number
+          - type: 'null'
+          default: null
+          title: Percent Coverage
+        photovoltaic_renewable_energy:
+          anyOf:
+          - type: number
+          - type: 'null'
+          default: null
+          description: kWh per year
+          title: Photovoltaic Renewable Energy
+        array_size:
+          anyOf:
+          - type: number
+          - type: 'null'
+          default: null
+          description: kW
+          title: Array Size
+        utilization_factor:
+          anyOf:
+          - type: number
+          - type: 'null'
+          default: null
+          title: Utilization Factor
+        location_type:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          default: null
+          title: Location Type
+        onsite_utilization_type:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          default: null
+          title: Onsite Utilization Type
+        offsite_utilization_type:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          default: null
+          title: Offsite Utilization Type
+      required:
+      - identifier
+      - device_typename
+      title: PhRenewableDevice
+      type: object
+    PhSupportiveDevice:
+      additionalProperties: true
+      description: A Supportive Device.
+      properties:
+        identifier:
+          minLength: 1
+          title: Identifier
+          type: string
+        display_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          default: null
+          title: Display Name
+        user_data:
+          anyOf:
+          - type: object
+          - type: 'null'
+          default: null
+          title: User Data
+        device_class_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          default: null
+          title: Device Class Name
+        device_type:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          default: null
+          title: Device Type
+        quantity:
+          anyOf:
+          - type: number
+          - type: 'null'
+          default: null
+          title: Quantity
+        in_conditioned_space:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          default: null
+          title: In Conditioned Space
+        norm_energy_demand_W:
+          anyOf:
+          - type: number
+          - type: 'null'
+          default: null
+          title: Norm Energy Demand W
+        annual_period_operation_khrs:
+          anyOf:
+          - type: number
+          - type: 'null'
+          default: null
+          title: Annual Period Operation Khrs
+        ihg_utilization_factor:
+          anyOf:
+          - type: number
+          - type: 'null'
+          default: null
+          title: Ihg Utilization Factor
+        ihg_usage_profile:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          default: null
+          title: Ihg Usage Profile
+      required:
+      - identifier
+      title: PhSupportiveDevice
+      type: object
+    PhVentilationSystem:
+      additionalProperties: true
+      description: 'A Ventilation System: one ventilator and its ducts.'
+      properties:
+        identifier:
+          minLength: 1
+          title: Identifier
+          type: string
+        display_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          default: null
+          title: Display Name
+        user_data:
+          anyOf:
+          - type: object
+          - type: 'null'
+          default: null
+          title: User Data
+        sys_type:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          default: null
+          title: Sys Type
+        ventilation_unit:
+          anyOf:
+          - type: object
+          - type: 'null'
+          default: null
+          title: Ventilation Unit
+        supply_ducting:
+          items:
+            type: object
+          title: Supply Ducting
+          type: array
+        exhaust_ducting:
+          items:
+            type: object
+          title: Exhaust Ducting
+          type: array
+      required:
+      - identifier
+      title: PhVentilationSystem
+      type: object
+    RoomPhHvacPropertiesV1:
+      additionalProperties: true
+      description: An HB Room's 'ph_hvac' properties in a format 1 HB Model, with
+        a full copy of each system.
+      not:
+        anyOf:
+        - required:
+          - ventilation_system_id
+        - required:
+          - hot_water_system_id
+        - required:
+          - heating_system_ids
+        - required:
+          - heat_pump_system_ids
+        - required:
+          - exhaust_vent_device_ids
+        - required:
+          - supportive_device_ids
+        - required:
+          - renewable_device_ids
+      properties:
+        type:
+          enum:
+          - RoomPhHvacPropertiesAbridged
+          - RoomPhHvacProperties
+          title: Type
+          type: string
+        id_num:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          default: null
+          title: Id Num
+        ventilation_system:
+          anyOf:
+          - $ref: '#/components/schemas/PhVentilationSystem'
+          - type: 'null'
+          default: null
+        hot_water_system:
+          anyOf:
+          - $ref: '#/components/schemas/PhHotWaterSystem'
+          - type: 'null'
+          default: null
+        heating_systems:
+          items:
+            $ref: '#/components/schemas/PhHeatingSystem'
+          title: Heating Systems
+          type: array
+        heat_pump_systems:
+          items:
+            $ref: '#/components/schemas/PhHeatPumpSystem'
+          title: Heat Pump Systems
+          type: array
+        exhaust_vent_devices:
+          items:
+            $ref: '#/components/schemas/PhExhaustVentDevice'
+          title: Exhaust Vent Devices
+          type: array
+        supportive_devices:
+          items:
+            $ref: '#/components/schemas/PhSupportiveDevice'
+          title: Supportive Devices
+          type: array
+        renewable_devices:
+          items:
+            $ref: '#/components/schemas/PhRenewableDevice'
+          title: Renewable Devices
+          type: array
+      required:
+      - type
+      title: RoomPhHvacPropertiesV1
+      type: object
+    RoomPhHvacPropertiesV2:
+      additionalProperties: true
+      description: 'An HB Room''s ''ph_hvac'' properties in a format 2 HB Model: links
+        to the Model''s definitions.'
+      not:
+        anyOf:
+        - required:
+          - ventilation_system
+        - required:
+          - hot_water_system
+        - required:
+          - heating_systems
+        - required:
+          - heat_pump_systems
+        - required:
+          - exhaust_vent_devices
+        - required:
+          - supportive_devices
+        - required:
+          - renewable_devices
+      properties:
+        type:
+          const: RoomPhHvacPropertiesAbridged
+          enum:
+          - RoomPhHvacPropertiesAbridged
+          title: Type
+          type: string
+        id_num:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          default: null
+          title: Id Num
+        ventilation_system_id:
+          anyOf:
+          - minLength: 1
+            type: string
+          - type: 'null'
+          description: In the Model's 'ventilation_systems'. Null for none.
+          title: Ventilation System Id
+        hot_water_system_id:
+          anyOf:
+          - minLength: 1
+            type: string
+          - type: 'null'
+          description: In the Model's 'hot_water_systems'. Null for none.
+          title: Hot Water System Id
+        heating_system_ids:
+          description: In the Model's 'heating_systems'.
+          items:
+            minLength: 1
+            type: string
+          title: Heating System Ids
+          type: array
+          uniqueItems: true
+        heat_pump_system_ids:
+          description: In the Model's 'heat_pump_systems'.
+          items:
+            minLength: 1
+            type: string
+          title: Heat Pump System Ids
+          type: array
+          uniqueItems: true
+        exhaust_vent_device_ids:
+          description: In the Model's 'exhaust_vent_devices'.
+          items:
+            minLength: 1
+            type: string
+          title: Exhaust Vent Device Ids
+          type: array
+          uniqueItems: true
+        supportive_device_ids:
+          description: In the Model's 'supportive_devices'.
+          items:
+            minLength: 1
+            type: string
+          title: Supportive Device Ids
+          type: array
+          uniqueItems: true
+        renewable_device_ids:
+          description: In the Model's 'renewable_devices'.
+          items:
+            minLength: 1
+            type: string
+          title: Renewable Device Ids
+          type: array
+          uniqueItems: true
+      required:
+      - type
+      - ventilation_system_id
+      - hot_water_system_id
+      - heating_system_ids
+      - heat_pump_system_ids
+      - exhaust_vent_device_ids
+      - supportive_device_ids
+      - renewable_device_ids
+      title: RoomPhHvacPropertiesV2
       type: object
