@@ -86,8 +86,6 @@ components:
           type: string
         format_version:
           const: 2
-          enum:
-          - 2
           title: Format Version
           type: integer
         ventilation_systems:
@@ -170,7 +168,8 @@ components:
           title: Id Num
         team:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: Team
@@ -201,8 +200,6 @@ components:
           type: string
         format_version:
           const: 2
-          enum:
-          - 2
           title: Format Version
           type: integer
         id_num:
@@ -213,7 +210,8 @@ components:
           title: Id Num
         team:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: Team
@@ -306,7 +304,8 @@ components:
           title: Display Name
         user_data:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: User Data
@@ -330,49 +329,57 @@ components:
           title: Is Certified
         site:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: Site
         source_energy_factors:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: Source Energy Factors
         co2e_factors:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: Co2E Factors
         phius_certification:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: Phius Certification
         phi_certification:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: Phi Certification
         set_points:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: Set Points
         summer_ventilation:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: Summer Ventilation
         wind_exposure_type:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: Wind Exposure Type
@@ -419,7 +426,8 @@ components:
           title: Display Name
         user_data:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: User Data
@@ -443,49 +451,57 @@ components:
           title: Is Certified
         site:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: Site
         source_energy_factors:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: Source Energy Factors
         co2e_factors:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: Co2E Factors
         phius_certification:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: Phius Certification
         phi_certification:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: Phi Certification
         set_points:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: Set Points
         summer_ventilation:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: Summer Ventilation
         wind_exposure_type:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: Wind Exposure Type
@@ -504,7 +520,8 @@ components:
           title: Non Combustible Materials
         thermal_bridges:
           anyOf:
-          - maxProperties: 0
+          - additionalProperties: true
+            maxProperties: 0
             type: object
           - type: 'null'
           default: null
@@ -526,11 +543,11 @@ components:
           anyOf:
           - type: string
           - type: 'null'
-          default: null
           title: Display Name
         user_data:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: User Data
@@ -542,23 +559,24 @@ components:
           anyOf:
           - type: number
           - type: 'null'
-          default: null
           title: Quantity
         annual_runtime_minutes:
           anyOf:
           - type: number
           - type: 'null'
-          default: null
           title: Annual Runtime Minutes
         exhaust_flow_rate_m3s:
           anyOf:
           - type: number
           - type: 'null'
-          default: null
           title: Exhaust Flow Rate M3S
       required:
       - identifier
+      - display_name
       - device_class_name
+      - quantity
+      - annual_runtime_minutes
+      - exhaust_flow_rate_m3s
       title: PhExhaustVentDevice
       type: object
     PhFoundation:
@@ -577,7 +595,8 @@ components:
           title: Display Name
         user_data:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: User Data
@@ -602,11 +621,11 @@ components:
           anyOf:
           - type: string
           - type: 'null'
-          default: null
           title: Display Name
         user_data:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: User Data
@@ -618,18 +637,20 @@ components:
           anyOf:
           - type: number
           - type: 'null'
-          default: null
           description: Fraction, 0 to 1.
           title: Percent Coverage
         cooling_params:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: Cooling Params
       required:
       - identifier
+      - display_name
       - heat_pump_class_name
+      - percent_coverage
       title: PhHeatPumpSystem
       type: object
     PhHeatingSystem:
@@ -645,11 +666,11 @@ components:
           anyOf:
           - type: string
           - type: 'null'
-          default: null
           title: Display Name
         user_data:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: User Data
@@ -661,12 +682,13 @@ components:
           anyOf:
           - type: number
           - type: 'null'
-          default: null
           description: Fraction, 0 to 1.
           title: Percent Coverage
       required:
       - identifier
+      - display_name
       - heating_type
+      - percent_coverage
       title: PhHeatingSystem
       type: object
     PhHotWaterSystem:
@@ -681,11 +703,11 @@ components:
           anyOf:
           - type: string
           - type: 'null'
-          default: null
           title: Display Name
         user_data:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: User Data
@@ -695,42 +717,54 @@ components:
           - PhHvacHotWaterSystemAbridged
           title: Type
           type: string
+        id_num:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Id Num
         tank_1:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: Tank 1
         tank_2:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: Tank 2
         tank_buffer:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: Tank Buffer
         tank_solar:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: Tank Solar
         heaters:
           additionalProperties:
+            additionalProperties: true
             type: object
           title: Heaters
           type: object
         distribution_piping:
           additionalProperties:
+            additionalProperties: true
             type: object
           title: Distribution Piping
           type: object
         recirc_piping:
           additionalProperties:
+            additionalProperties: true
             type: object
           title: Recirc Piping
           type: object
@@ -755,7 +789,12 @@ components:
           title: Recirc Hours
       required:
       - identifier
+      - display_name
       - type
+      - id_num
+      - heaters
+      - distribution_piping
+      - recirc_piping
       title: PhHotWaterSystem
       type: object
     PhRenewableDevice:
@@ -770,11 +809,11 @@ components:
           anyOf:
           - type: string
           - type: 'null'
-          default: null
           title: Display Name
         user_data:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: User Data
@@ -786,7 +825,6 @@ components:
           anyOf:
           - type: number
           - type: 'null'
-          default: null
           title: Percent Coverage
         photovoltaic_renewable_energy:
           anyOf:
@@ -828,7 +866,9 @@ components:
           title: Offsite Utilization Type
       required:
       - identifier
+      - display_name
       - device_typename
+      - percent_coverage
       title: PhRenewableDevice
       type: object
     PhSpace:
@@ -847,37 +887,39 @@ components:
           anyOf:
           - type: string
           - type: 'null'
-          default: null
           title: Name
         number:
           anyOf:
           - type: string
           - type: 'null'
-          default: null
           title: Number
         quantity:
           anyOf:
           - type: number
           - type: 'null'
-          default: null
           title: Quantity
         wufi_type:
           anyOf:
           - type: integer
           - type: 'null'
-          default: null
           title: Wufi Type
         volumes:
           items:
+            additionalProperties: true
             type: object
           title: Volumes
           type: array
         properties:
-          anyOf:
-          - type: object
-          - type: 'null'
-          default: null
+          type: object
+          additionalProperties: true
           title: Properties
+      required:
+      - name
+      - number
+      - quantity
+      - wufi_type
+      - volumes
+      - properties
       title: PhSpace
       type: object
     PhSupportiveDevice:
@@ -892,11 +934,11 @@ components:
           anyOf:
           - type: string
           - type: 'null'
-          default: null
           title: Display Name
         user_data:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: User Data
@@ -910,31 +952,26 @@ components:
           anyOf:
           - type: integer
           - type: 'null'
-          default: null
           title: Device Type
         quantity:
           anyOf:
           - type: number
           - type: 'null'
-          default: null
           title: Quantity
         in_conditioned_space:
           anyOf:
           - type: boolean
           - type: 'null'
-          default: null
           title: In Conditioned Space
         norm_energy_demand_W:
           anyOf:
           - type: number
           - type: 'null'
-          default: null
           title: Norm Energy Demand W
         annual_period_operation_khrs:
           anyOf:
           - type: number
           - type: 'null'
-          default: null
           title: Annual Period Operation Khrs
         ihg_utilization_factor:
           anyOf:
@@ -950,6 +987,12 @@ components:
           title: Ihg Usage Profile
       required:
       - identifier
+      - display_name
+      - device_type
+      - quantity
+      - in_conditioned_space
+      - norm_energy_demand_W
+      - annual_period_operation_khrs
       title: PhSupportiveDevice
       type: object
     PhThermalBridge:
@@ -968,7 +1011,8 @@ components:
           title: Display Name
         user_data:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: User Data
@@ -976,20 +1020,21 @@ components:
           anyOf:
           - type: number
           - type: 'null'
-          default: null
           title: Quantity
+        _group_type:
+          additionalProperties: true
+          title: Group Type
+          type: object
         psi_value:
           anyOf:
           - type: number
           - type: 'null'
-          default: null
           description: W/mK
           title: Psi Value
         fRsi_value:
           anyOf:
           - type: number
           - type: 'null'
-          default: null
           title: Frsi Value
         is_interior_pipe:
           anyOf:
@@ -998,11 +1043,16 @@ components:
           default: null
           title: Is Interior Pipe
         geometry:
+          additionalProperties: true
           description: A ladybug_geometry LineSegment3D or Polyline3D.
           title: Geometry
           type: object
       required:
       - identifier
+      - quantity
+      - _group_type
+      - psi_value
+      - fRsi_value
       - geometry
       title: PhThermalBridge
       type: object
@@ -1039,11 +1089,11 @@ components:
           anyOf:
           - type: string
           - type: 'null'
-          default: null
           title: Display Name
         user_data:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: User Data
@@ -1051,26 +1101,32 @@ components:
           anyOf:
           - type: integer
           - type: 'null'
-          default: null
           title: Sys Type
         ventilation_unit:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: Ventilation Unit
         supply_ducting:
           items:
+            additionalProperties: true
             type: object
           title: Supply Ducting
           type: array
         exhaust_ducting:
           items:
+            additionalProperties: true
             type: object
           title: Exhaust Ducting
           type: array
       required:
       - identifier
+      - display_name
+      - sys_type
+      - supply_ducting
+      - exhaust_ducting
       title: PhVentilationSystem
       type: object
     RoomPhHvacPropertiesV1:
@@ -1104,7 +1160,6 @@ components:
           anyOf:
           - type: integer
           - type: 'null'
-          default: null
           title: Id Num
         ventilation_system:
           anyOf:
@@ -1143,6 +1198,7 @@ components:
           type: array
       required:
       - type
+      - id_num
       title: RoomPhHvacPropertiesV1
       type: object
     RoomPhHvacPropertiesV2:
@@ -1168,15 +1224,12 @@ components:
       properties:
         type:
           const: RoomPhHvacPropertiesAbridged
-          enum:
-          - RoomPhHvacPropertiesAbridged
           title: Type
           type: string
         id_num:
           anyOf:
           - type: integer
           - type: 'null'
-          default: null
           title: Id Num
         ventilation_system_id:
           anyOf:
@@ -1234,6 +1287,7 @@ components:
           uniqueItems: true
       required:
       - type
+      - id_num
       - ventilation_system_id
       - hot_water_system_id
       - heating_system_ids
@@ -1326,8 +1380,6 @@ components:
           title: Specific Heat Capacity Wh M2K
         type:
           const: RoomPhPropertiesAbridged
-          enum:
-          - RoomPhPropertiesAbridged
           title: Type
           type: string
         ph_bldg_segment_id:

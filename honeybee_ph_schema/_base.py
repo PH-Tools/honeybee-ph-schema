@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-from typing import Annotated, Any, ClassVar
+from typing import Annotated, Any, ClassVar, Literal
 
 from pydantic import (
     AfterValidator,
     BaseModel,
+    BeforeValidator,
     ConfigDict,
     Field,
     GetJsonSchemaHandler,
@@ -51,6 +52,14 @@ def _check_unique(identifiers: list[str]) -> list[str]:
         raise ValueError("The same identifier is listed twice.")
     return identifiers
 
+
+def _whole_number(value: Any) -> Any:
+    return int(value) if isinstance(value, float) and value.is_integer() else value
+
+
+# JSON has one number type, so 2.0 is a valid integer in JSON Schema and in honeybee_ph.
+Integer = Annotated[int, BeforeValidator(_whole_number)]
+FormatVersion2 = Annotated[Literal[2], BeforeValidator(_whole_number)]
 
 Identifier = Annotated[str, Field(min_length=1)]
 

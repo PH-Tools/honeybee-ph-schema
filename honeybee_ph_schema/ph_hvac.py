@@ -6,84 +6,96 @@ from typing import Any, ClassVar, Literal
 
 from pydantic import Field
 
-from honeybee_ph_schema._base import Definition, HbjsonObject, Identifier, IdentifierList
+from honeybee_ph_schema._base import (
+    Definition,
+    FormatVersion2,
+    HbjsonObject,
+    Identifier,
+    IdentifierList,
+    Integer,
+)
 
 ModelPhHvacType = Literal["ModelPhHvacProperties", "ModelPhHvacPropertiesAbridged"]
 
 
-class PhVentilationSystem(Definition):
+class HvacDefinition(Definition):
+    display_name: str | None
+
+
+class PhVentilationSystem(HvacDefinition):
     """A Ventilation System: one ventilator and its ducts."""
 
-    sys_type: int | None = None
+    sys_type: Integer | None
     ventilation_unit: dict[str, Any] | None = None
-    supply_ducting: list[dict[str, Any]] = Field(default_factory=list)
-    exhaust_ducting: list[dict[str, Any]] = Field(default_factory=list)
+    supply_ducting: list[dict[str, Any]]
+    exhaust_ducting: list[dict[str, Any]]
 
 
-class PhHotWaterSystem(Definition):
+class PhHotWaterSystem(HvacDefinition):
     """A Hot Water System. Heaters and piping are stored by identifier."""
 
     type: Literal["PhHvacHotWaterSystemPh", "PhHvacHotWaterSystemAbridged"]
+    id_num: Integer | None
     tank_1: dict[str, Any] | None = None
     tank_2: dict[str, Any] | None = None
     tank_buffer: dict[str, Any] | None = None
     tank_solar: dict[str, Any] | None = None
-    heaters: dict[str, dict[str, Any]] = Field(default_factory=dict)
-    distribution_piping: dict[str, dict[str, Any]] = Field(default_factory=dict)
-    recirc_piping: dict[str, dict[str, Any]] = Field(default_factory=dict)
-    number_tap_points: int | None = None
+    heaters: dict[str, dict[str, Any]]
+    distribution_piping: dict[str, dict[str, Any]]
+    recirc_piping: dict[str, dict[str, Any]]
+    number_tap_points: Integer | None = None
     recirc_temp: float | None = Field(default=None, description="Degrees C")
     recirc_hours: float | None = None
 
 
-class PhHeatingSystem(Definition):
+class PhHeatingSystem(HvacDefinition):
     """A Heating System other than a heat pump. The other fields depend on the type."""
 
     heating_type: str = Field(description="Such as 'PhHeatingDirectElectric'.")
-    percent_coverage: float | None = Field(default=None, description="Fraction, 0 to 1.")
+    percent_coverage: float | None = Field(description="Fraction, 0 to 1.")
 
 
-class PhHeatPumpSystem(Definition):
+class PhHeatPumpSystem(HvacDefinition):
     """A Heat Pump System. The other fields depend on the type."""
 
     heat_pump_class_name: str = Field(description="Such as 'PhHeatPumpAnnual'.")
-    percent_coverage: float | None = Field(default=None, description="Fraction, 0 to 1.")
+    percent_coverage: float | None = Field(description="Fraction, 0 to 1.")
     cooling_params: dict[str, Any] | None = None
 
 
-class PhExhaustVentDevice(Definition):
+class PhExhaustVentDevice(HvacDefinition):
     """An Exhaust Ventilator."""
 
     device_class_name: str = Field(description="Such as 'ExhaustVentDryer'.")
-    quantity: float | None = None
-    annual_runtime_minutes: float | None = None
-    exhaust_flow_rate_m3s: float | None = None
+    quantity: float | None
+    annual_runtime_minutes: float | None
+    exhaust_flow_rate_m3s: float | None
 
 
-class PhSupportiveDevice(Definition):
+class PhSupportiveDevice(HvacDefinition):
     """A Supportive Device."""
 
     device_class_name: str | None = None
-    device_type: int | None = None
-    quantity: float | None = None
-    in_conditioned_space: bool | None = None
-    norm_energy_demand_W: float | None = None
-    annual_period_operation_khrs: float | None = None
+    device_type: Integer | None
+    quantity: float | None
+    in_conditioned_space: bool | None
+    norm_energy_demand_W: float | None
+    annual_period_operation_khrs: float | None
     ihg_utilization_factor: float | None = None
-    ihg_usage_profile: int | None = None
+    ihg_usage_profile: Integer | None = None
 
 
-class PhRenewableDevice(Definition):
+class PhRenewableDevice(HvacDefinition):
     """A Renewable Energy Device, such as a PV array."""
 
     device_typename: str = Field(description="Such as 'PhPhotovoltaicDevice'.")
-    percent_coverage: float | None = None
+    percent_coverage: float | None
     photovoltaic_renewable_energy: float | None = Field(default=None, description="kWh per year")
     array_size: float | None = Field(default=None, description="kW")
     utilization_factor: float | None = None
-    location_type: int | None = None
-    onsite_utilization_type: int | None = None
-    offsite_utilization_type: int | None = None
+    location_type: Integer | None = None
+    onsite_utilization_type: Integer | None = None
+    offsite_utilization_type: Integer | None = None
 
 
 _EMBEDDED_KEYS = (
@@ -123,7 +135,7 @@ class ModelPhHvacPropertiesV2(HbjsonObject):
     """An HB Model's 'ph_hvac' properties in format 2: each system or device is defined here, once."""
 
     type: ModelPhHvacType
-    format_version: Literal[2]
+    format_version: FormatVersion2
     ventilation_systems: list[PhVentilationSystem]
     hot_water_systems: list[PhHotWaterSystem]
     heating_systems: list[PhHeatingSystem]
@@ -139,7 +151,7 @@ class RoomPhHvacPropertiesV1(HbjsonObject):
     absent_keys: ClassVar[tuple[str, ...]] = _LINK_KEYS
 
     type: Literal["RoomPhHvacPropertiesAbridged", "RoomPhHvacProperties"]
-    id_num: int | None = None
+    id_num: Integer | None
     ventilation_system: PhVentilationSystem | None = None
     hot_water_system: PhHotWaterSystem | None = None
     heating_systems: list[PhHeatingSystem] = Field(default_factory=list)
@@ -155,7 +167,7 @@ class RoomPhHvacPropertiesV2(HbjsonObject):
     absent_keys: ClassVar[tuple[str, ...]] = _EMBEDDED_KEYS
 
     type: Literal["RoomPhHvacPropertiesAbridged"]
-    id_num: int | None = None
+    id_num: Integer | None
     ventilation_system_id: Identifier | None = Field(
         description="In the Model's 'ventilation_systems'. Null for none."
     )

@@ -78,9 +78,6 @@
           },
           "format_version": {
             "const": 2,
-            "enum": [
-              2
-            ],
             "title": "Format Version",
             "type": "integer"
           },
@@ -162,7 +159,6 @@
                 "type": "null"
               }
             ],
-            "default": null,
             "title": "Annual Runtime Minutes"
           },
           "device_class_name": {
@@ -179,7 +175,6 @@
                 "type": "null"
               }
             ],
-            "default": null,
             "title": "Display Name"
           },
           "exhaust_flow_rate_m3s": {
@@ -191,7 +186,6 @@
                 "type": "null"
               }
             ],
-            "default": null,
             "title": "Exhaust Flow Rate M3S"
           },
           "identifier": {
@@ -208,12 +202,12 @@
                 "type": "null"
               }
             ],
-            "default": null,
             "title": "Quantity"
           },
           "user_data": {
             "anyOf": [
               {
+                "additionalProperties": true,
                 "type": "object"
               },
               {
@@ -226,7 +220,11 @@
         },
         "required": [
           "identifier",
-          "device_class_name"
+          "display_name",
+          "device_class_name",
+          "quantity",
+          "annual_runtime_minutes",
+          "exhaust_flow_rate_m3s"
         ],
         "title": "PhExhaustVentDevice",
         "type": "object"
@@ -238,6 +236,7 @@
           "cooling_params": {
             "anyOf": [
               {
+                "additionalProperties": true,
                 "type": "object"
               },
               {
@@ -256,7 +255,6 @@
                 "type": "null"
               }
             ],
-            "default": null,
             "title": "Display Name"
           },
           "heat_pump_class_name": {
@@ -278,13 +276,13 @@
                 "type": "null"
               }
             ],
-            "default": null,
             "description": "Fraction, 0 to 1.",
             "title": "Percent Coverage"
           },
           "user_data": {
             "anyOf": [
               {
+                "additionalProperties": true,
                 "type": "object"
               },
               {
@@ -297,7 +295,9 @@
         },
         "required": [
           "identifier",
-          "heat_pump_class_name"
+          "display_name",
+          "heat_pump_class_name",
+          "percent_coverage"
         ],
         "title": "PhHeatPumpSystem",
         "type": "object"
@@ -315,7 +315,6 @@
                 "type": "null"
               }
             ],
-            "default": null,
             "title": "Display Name"
           },
           "heating_type": {
@@ -337,13 +336,13 @@
                 "type": "null"
               }
             ],
-            "default": null,
             "description": "Fraction, 0 to 1.",
             "title": "Percent Coverage"
           },
           "user_data": {
             "anyOf": [
               {
+                "additionalProperties": true,
                 "type": "object"
               },
               {
@@ -356,7 +355,9 @@
         },
         "required": [
           "identifier",
-          "heating_type"
+          "display_name",
+          "heating_type",
+          "percent_coverage"
         ],
         "title": "PhHeatingSystem",
         "type": "object"
@@ -374,11 +375,11 @@
                 "type": "null"
               }
             ],
-            "default": null,
             "title": "Display Name"
           },
           "distribution_piping": {
             "additionalProperties": {
+              "additionalProperties": true,
               "type": "object"
             },
             "title": "Distribution Piping",
@@ -386,10 +387,22 @@
           },
           "heaters": {
             "additionalProperties": {
+              "additionalProperties": true,
               "type": "object"
             },
             "title": "Heaters",
             "type": "object"
+          },
+          "id_num": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id Num"
           },
           "identifier": {
             "minLength": 1,
@@ -422,6 +435,7 @@
           },
           "recirc_piping": {
             "additionalProperties": {
+              "additionalProperties": true,
               "type": "object"
             },
             "title": "Recirc Piping",
@@ -443,6 +457,7 @@
           "tank_1": {
             "anyOf": [
               {
+                "additionalProperties": true,
                 "type": "object"
               },
               {
@@ -455,6 +470,7 @@
           "tank_2": {
             "anyOf": [
               {
+                "additionalProperties": true,
                 "type": "object"
               },
               {
@@ -467,6 +483,7 @@
           "tank_buffer": {
             "anyOf": [
               {
+                "additionalProperties": true,
                 "type": "object"
               },
               {
@@ -479,6 +496,7 @@
           "tank_solar": {
             "anyOf": [
               {
+                "additionalProperties": true,
                 "type": "object"
               },
               {
@@ -499,6 +517,7 @@
           "user_data": {
             "anyOf": [
               {
+                "additionalProperties": true,
                 "type": "object"
               },
               {
@@ -511,7 +530,12 @@
         },
         "required": [
           "identifier",
-          "type"
+          "display_name",
+          "type",
+          "id_num",
+          "heaters",
+          "distribution_piping",
+          "recirc_piping"
         ],
         "title": "PhHotWaterSystem",
         "type": "object"
@@ -547,7 +571,6 @@
                 "type": "null"
               }
             ],
-            "default": null,
             "title": "Display Name"
           },
           "identifier": {
@@ -600,7 +623,6 @@
                 "type": "null"
               }
             ],
-            "default": null,
             "title": "Percent Coverage"
           },
           "photovoltaic_renewable_energy": {
@@ -619,6 +641,7 @@
           "user_data": {
             "anyOf": [
               {
+                "additionalProperties": true,
                 "type": "object"
               },
               {
@@ -643,7 +666,9 @@
         },
         "required": [
           "identifier",
-          "device_typename"
+          "display_name",
+          "device_typename",
+          "percent_coverage"
         ],
         "title": "PhRenewableDevice",
         "type": "object"
@@ -661,7 +686,6 @@
                 "type": "null"
               }
             ],
-            "default": null,
             "title": "Annual Period Operation Khrs"
           },
           "device_class_name": {
@@ -685,7 +709,6 @@
                 "type": "null"
               }
             ],
-            "default": null,
             "title": "Device Type"
           },
           "display_name": {
@@ -697,7 +720,6 @@
                 "type": "null"
               }
             ],
-            "default": null,
             "title": "Display Name"
           },
           "identifier": {
@@ -738,7 +760,6 @@
                 "type": "null"
               }
             ],
-            "default": null,
             "title": "In Conditioned Space"
           },
           "norm_energy_demand_W": {
@@ -750,7 +771,6 @@
                 "type": "null"
               }
             ],
-            "default": null,
             "title": "Norm Energy Demand W"
           },
           "quantity": {
@@ -762,12 +782,12 @@
                 "type": "null"
               }
             ],
-            "default": null,
             "title": "Quantity"
           },
           "user_data": {
             "anyOf": [
               {
+                "additionalProperties": true,
                 "type": "object"
               },
               {
@@ -779,7 +799,13 @@
           }
         },
         "required": [
-          "identifier"
+          "identifier",
+          "display_name",
+          "device_type",
+          "quantity",
+          "in_conditioned_space",
+          "norm_energy_demand_W",
+          "annual_period_operation_khrs"
         ],
         "title": "PhSupportiveDevice",
         "type": "object"
@@ -797,11 +823,11 @@
                 "type": "null"
               }
             ],
-            "default": null,
             "title": "Display Name"
           },
           "exhaust_ducting": {
             "items": {
+              "additionalProperties": true,
               "type": "object"
             },
             "title": "Exhaust Ducting",
@@ -814,6 +840,7 @@
           },
           "supply_ducting": {
             "items": {
+              "additionalProperties": true,
               "type": "object"
             },
             "title": "Supply Ducting",
@@ -828,12 +855,12 @@
                 "type": "null"
               }
             ],
-            "default": null,
             "title": "Sys Type"
           },
           "user_data": {
             "anyOf": [
               {
+                "additionalProperties": true,
                 "type": "object"
               },
               {
@@ -846,6 +873,7 @@
           "ventilation_unit": {
             "anyOf": [
               {
+                "additionalProperties": true,
                 "type": "object"
               },
               {
@@ -857,7 +885,11 @@
           }
         },
         "required": [
-          "identifier"
+          "identifier",
+          "display_name",
+          "sys_type",
+          "supply_ducting",
+          "exhaust_ducting"
         ],
         "title": "PhVentilationSystem",
         "type": "object"
@@ -946,7 +978,6 @@
                 "type": "null"
               }
             ],
-            "default": null,
             "title": "Id Num"
           },
           "renewable_devices": {
@@ -984,7 +1015,8 @@
           }
         },
         "required": [
-          "type"
+          "type",
+          "id_num"
         ],
         "title": "RoomPhHvacPropertiesV1",
         "type": "object"
@@ -1084,7 +1116,6 @@
                 "type": "null"
               }
             ],
-            "default": null,
             "title": "Id Num"
           },
           "renewable_device_ids": {
@@ -1109,9 +1140,6 @@
           },
           "type": {
             "const": "RoomPhHvacPropertiesAbridged",
-            "enum": [
-              "RoomPhHvacPropertiesAbridged"
-            ],
             "title": "Type",
             "type": "string"
           },
@@ -1131,6 +1159,7 @@
         },
         "required": [
           "type",
+          "id_num",
           "ventilation_system_id",
           "hot_water_system_id",
           "heating_system_ids",

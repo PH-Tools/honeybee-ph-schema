@@ -45,6 +45,8 @@ What the schema does not check or describe:
 
 - **Links between objects.** A link to an identifier that the Model does not define passes here.
   `honeybee_ph` refuses it when it loads the file.
+- **Agreement between the Model and its HB Rooms.** An HB Room without the `ph` properties that its
+  Model has, or with links to an extension that the Model lacks, also passes here and is refused there.
 - **Details of each object.** Fields that are not described are allowed. Ducts, piping, climate and
   certification settings are plain objects.
 - **HB Rooms saved on their own.** They have no `format_version` and embed full objects in both formats.

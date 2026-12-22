@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Annotated, Any
 
-from pydantic import BaseModel, ConfigDict, Discriminator, Field, Tag, TypeAdapter
+from pydantic import BaseModel, ConfigDict, Discriminator, Field, Tag, TypeAdapter, model_validator
 
 from honeybee_ph_schema._base import HbjsonObject
 from honeybee_ph_schema.ph import (
@@ -66,6 +66,12 @@ class ModelPropertiesV2(HbjsonObject):
     ph: ModelPhPropertiesV2 | None = None
     ph_hvac: ModelPhHvacPropertiesV2 | None = None
 
+    @model_validator(mode="after")
+    def _check_has_an_extension(self) -> ModelPropertiesV2:
+        if self.ph is None and self.ph_hvac is None:
+            raise ValueError("A format 2 file needs 'ph' or 'ph_hvac' properties.")
+        return self
+
 
 class HbjsonModelV2(HbjsonObject):
     """Format 2 (Honeybee-PH 2.x): the Model defines each shared object once, and HB Rooms link to it."""
@@ -76,12 +82,14 @@ class HbjsonModelV2(HbjsonObject):
 
 def format_version_of(data: Any) -> str:
     """Return the file format of an HB Model dict: '1' if neither extension has a 'format_version'."""
+    if isinstance(data, HbjsonModelV2):
+        return "2"
     properties = data.get("properties") if isinstance(data, dict) else None
     for name in ("ph", "ph_hvac"):
         extension = properties.get(name) if isinstance(properties, dict) else None
         version = extension.get("format_version") if isinstance(extension, dict) else None
         if version is not None:
-            return str(version)
+            return "2" if version == 2 else str(version)
     return "1"
 
 

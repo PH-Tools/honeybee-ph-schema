@@ -6,7 +6,14 @@ from typing import Annotated, Any, ClassVar, Literal
 
 from pydantic import Field
 
-from honeybee_ph_schema._base import Definition, HbjsonObject, Identifier, IdentifierList
+from honeybee_ph_schema._base import (
+    Definition,
+    FormatVersion2,
+    HbjsonObject,
+    Identifier,
+    IdentifierList,
+    Integer,
+)
 
 # Files written before honeybee_ph issue #73 was fixed have the two names reversed.
 ModelPhType = Literal["ModelPhProperties", "ModelPhPropertiesAbridged"]
@@ -15,9 +22,10 @@ ModelPhType = Literal["ModelPhProperties", "ModelPhPropertiesAbridged"]
 class PhThermalBridge(Definition):
     """One Thermal Bridge run."""
 
-    quantity: float | None = None
-    psi_value: float | None = Field(default=None, description="W/mK")
-    fRsi_value: float | None = None
+    quantity: float | None
+    group_type: dict[str, Any] = Field(alias="_group_type")
+    psi_value: float | None = Field(description="W/mK")
+    fRsi_value: float | None
     is_interior_pipe: bool | None = None
     geometry: dict[str, Any] = Field(description="A ladybug_geometry LineSegment3D or Polyline3D.")
 
@@ -73,12 +81,12 @@ class PhSpace(HbjsonObject):
     """A PH Space, stored on its HB Room in both formats."""
 
     identifier: Identifier | None = Field(default=None, description="Early 1.x files lack it.")
-    name: str | None = None
-    number: str | None = None
-    quantity: float | None = None
-    wufi_type: int | None = None
-    volumes: list[dict[str, Any]] = Field(default_factory=list)
-    properties: dict[str, Any] | None = None
+    name: str | None
+    number: str | None
+    quantity: float | None
+    wufi_type: Integer | None
+    volumes: list[dict[str, Any]]
+    properties: dict[str, Any]
 
 
 class ModelPhPropertiesV1(HbjsonObject):
@@ -93,7 +101,7 @@ class ModelPhPropertiesV1(HbjsonObject):
 
     type: ModelPhType
     format_version: None = Field(default=None, description="Format 1 files do not have this key.")
-    id_num: int | None = None
+    id_num: Integer | None = None
     team: dict[str, Any] | None = None
     bldg_segments: list[PhBuildingSegmentV1]
 
@@ -104,8 +112,8 @@ class ModelPhPropertiesV2(HbjsonObject):
     absent_keys: ClassVar[tuple[str, ...]] = ("bldg_segments",)
 
     type: ModelPhType
-    format_version: Literal[2]
-    id_num: int | None = None
+    format_version: FormatVersion2
+    id_num: Integer | None = None
     team: dict[str, Any] | None = None
     building_segments: list[PhBuildingSegmentV2]
     thermal_bridge_collections: list[PhThermalBridgeCollection]

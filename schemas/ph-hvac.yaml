@@ -54,8 +54,6 @@ components:
           type: string
         format_version:
           const: 2
-          enum:
-          - 2
           title: Format Version
           type: integer
         ventilation_systems:
@@ -117,11 +115,11 @@ components:
           anyOf:
           - type: string
           - type: 'null'
-          default: null
           title: Display Name
         user_data:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: User Data
@@ -133,23 +131,24 @@ components:
           anyOf:
           - type: number
           - type: 'null'
-          default: null
           title: Quantity
         annual_runtime_minutes:
           anyOf:
           - type: number
           - type: 'null'
-          default: null
           title: Annual Runtime Minutes
         exhaust_flow_rate_m3s:
           anyOf:
           - type: number
           - type: 'null'
-          default: null
           title: Exhaust Flow Rate M3S
       required:
       - identifier
+      - display_name
       - device_class_name
+      - quantity
+      - annual_runtime_minutes
+      - exhaust_flow_rate_m3s
       title: PhExhaustVentDevice
       type: object
     PhHeatPumpSystem:
@@ -164,11 +163,11 @@ components:
           anyOf:
           - type: string
           - type: 'null'
-          default: null
           title: Display Name
         user_data:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: User Data
@@ -180,18 +179,20 @@ components:
           anyOf:
           - type: number
           - type: 'null'
-          default: null
           description: Fraction, 0 to 1.
           title: Percent Coverage
         cooling_params:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: Cooling Params
       required:
       - identifier
+      - display_name
       - heat_pump_class_name
+      - percent_coverage
       title: PhHeatPumpSystem
       type: object
     PhHeatingSystem:
@@ -207,11 +208,11 @@ components:
           anyOf:
           - type: string
           - type: 'null'
-          default: null
           title: Display Name
         user_data:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: User Data
@@ -223,12 +224,13 @@ components:
           anyOf:
           - type: number
           - type: 'null'
-          default: null
           description: Fraction, 0 to 1.
           title: Percent Coverage
       required:
       - identifier
+      - display_name
       - heating_type
+      - percent_coverage
       title: PhHeatingSystem
       type: object
     PhHotWaterSystem:
@@ -243,11 +245,11 @@ components:
           anyOf:
           - type: string
           - type: 'null'
-          default: null
           title: Display Name
         user_data:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: User Data
@@ -257,42 +259,54 @@ components:
           - PhHvacHotWaterSystemAbridged
           title: Type
           type: string
+        id_num:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Id Num
         tank_1:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: Tank 1
         tank_2:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: Tank 2
         tank_buffer:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: Tank Buffer
         tank_solar:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: Tank Solar
         heaters:
           additionalProperties:
+            additionalProperties: true
             type: object
           title: Heaters
           type: object
         distribution_piping:
           additionalProperties:
+            additionalProperties: true
             type: object
           title: Distribution Piping
           type: object
         recirc_piping:
           additionalProperties:
+            additionalProperties: true
             type: object
           title: Recirc Piping
           type: object
@@ -317,7 +331,12 @@ components:
           title: Recirc Hours
       required:
       - identifier
+      - display_name
       - type
+      - id_num
+      - heaters
+      - distribution_piping
+      - recirc_piping
       title: PhHotWaterSystem
       type: object
     PhRenewableDevice:
@@ -332,11 +351,11 @@ components:
           anyOf:
           - type: string
           - type: 'null'
-          default: null
           title: Display Name
         user_data:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: User Data
@@ -348,7 +367,6 @@ components:
           anyOf:
           - type: number
           - type: 'null'
-          default: null
           title: Percent Coverage
         photovoltaic_renewable_energy:
           anyOf:
@@ -390,7 +408,9 @@ components:
           title: Offsite Utilization Type
       required:
       - identifier
+      - display_name
       - device_typename
+      - percent_coverage
       title: PhRenewableDevice
       type: object
     PhSupportiveDevice:
@@ -405,11 +425,11 @@ components:
           anyOf:
           - type: string
           - type: 'null'
-          default: null
           title: Display Name
         user_data:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: User Data
@@ -423,31 +443,26 @@ components:
           anyOf:
           - type: integer
           - type: 'null'
-          default: null
           title: Device Type
         quantity:
           anyOf:
           - type: number
           - type: 'null'
-          default: null
           title: Quantity
         in_conditioned_space:
           anyOf:
           - type: boolean
           - type: 'null'
-          default: null
           title: In Conditioned Space
         norm_energy_demand_W:
           anyOf:
           - type: number
           - type: 'null'
-          default: null
           title: Norm Energy Demand W
         annual_period_operation_khrs:
           anyOf:
           - type: number
           - type: 'null'
-          default: null
           title: Annual Period Operation Khrs
         ihg_utilization_factor:
           anyOf:
@@ -463,6 +478,12 @@ components:
           title: Ihg Usage Profile
       required:
       - identifier
+      - display_name
+      - device_type
+      - quantity
+      - in_conditioned_space
+      - norm_energy_demand_W
+      - annual_period_operation_khrs
       title: PhSupportiveDevice
       type: object
     PhVentilationSystem:
@@ -477,11 +498,11 @@ components:
           anyOf:
           - type: string
           - type: 'null'
-          default: null
           title: Display Name
         user_data:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: User Data
@@ -489,26 +510,32 @@ components:
           anyOf:
           - type: integer
           - type: 'null'
-          default: null
           title: Sys Type
         ventilation_unit:
           anyOf:
-          - type: object
+          - additionalProperties: true
+            type: object
           - type: 'null'
           default: null
           title: Ventilation Unit
         supply_ducting:
           items:
+            additionalProperties: true
             type: object
           title: Supply Ducting
           type: array
         exhaust_ducting:
           items:
+            additionalProperties: true
             type: object
           title: Exhaust Ducting
           type: array
       required:
       - identifier
+      - display_name
+      - sys_type
+      - supply_ducting
+      - exhaust_ducting
       title: PhVentilationSystem
       type: object
     RoomPhHvacPropertiesV1:
@@ -542,7 +569,6 @@ components:
           anyOf:
           - type: integer
           - type: 'null'
-          default: null
           title: Id Num
         ventilation_system:
           anyOf:
@@ -581,6 +607,7 @@ components:
           type: array
       required:
       - type
+      - id_num
       title: RoomPhHvacPropertiesV1
       type: object
     RoomPhHvacPropertiesV2:
@@ -606,15 +633,12 @@ components:
       properties:
         type:
           const: RoomPhHvacPropertiesAbridged
-          enum:
-          - RoomPhHvacPropertiesAbridged
           title: Type
           type: string
         id_num:
           anyOf:
           - type: integer
           - type: 'null'
-          default: null
           title: Id Num
         ventilation_system_id:
           anyOf:
@@ -672,6 +696,7 @@ components:
           uniqueItems: true
       required:
       - type
+      - id_num
       - ventilation_system_id
       - hot_water_system_id
       - heating_system_ids

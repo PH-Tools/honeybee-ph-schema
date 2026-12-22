@@ -9,7 +9,6 @@ import pytest
 from jsonschema import Draft202012Validator
 from pydantic import ValidationError
 
-from honeybee_ph_schema.build_schemas import build_all
 from honeybee_ph_schema.model import HbjsonModel, HbjsonModelV1, HbjsonModelV2
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,7 +18,6 @@ V2 = json.loads((ROOT / "tests/fixtures/v2.hbjson").read_text(encoding="utf-8"))
 
 @pytest.fixture(scope="module")
 def json_schema() -> Draft202012Validator:
-    build_all()
     schema = json.loads((ROOT / "schemas/model_json_schema.json").read_text(encoding="utf-8"))
     Draft202012Validator.check_schema(schema)
     return Draft202012Validator(schema)
@@ -58,6 +56,58 @@ def test_a_honeybee_file_without_passive_house_data_is_accepted(json_schema) -> 
     json_schema.validate(data)
 
 
+def test_a_whole_number_may_be_written_as_a_decimal(json_schema) -> None:
+    data = copy.deepcopy(V2)
+    for extension in (_ph(data), _hvac(data)):
+        extension["format_version"] = 2.0
+    _room(data, "ph")["spaces"][0]["wufi_type"] = 99.0
+    HbjsonModel.validate_python(data)
+    json_schema.validate(data)
+
+
+@pytest.mark.parametrize("data", [V1, V2])
+def test_a_validated_model_can_be_validated_and_saved_again(data) -> None:
+    model = HbjsonModel.validate_python(data)
+    assert HbjsonModel.validate_python(model) is model
+    saved = HbjsonModel.dump_python(model, by_alias=True, exclude_unset=True, warnings="error")
+    assert saved == data
+
+
+def test_the_v2_model_needs_an_extension(json_schema) -> None:
+    data = {"properties": {"ph": None, "ph_hvac": None}}
+    with pytest.raises(ValidationError):
+        HbjsonModelV2.model_validate(data)
+    v2_only = json_schema.evolve(
+        schema={**json_schema.schema, "oneOf": [{"$ref": "#/$defs/HbjsonModelV2"}]}
+    )
+    assert not v2_only.is_valid(data)
+
+
+# Keys that the honeybee_ph reader looks up without a default
+REQUIRED = [
+    ("ph", "thermal_bridges", "psi_value"),
+    ("ph", "thermal_bridges", "_group_type"),
+    ("ph_hvac", "ventilation_systems", "supply_ducting"),
+    ("ph_hvac", "hot_water_systems", "heaters"),
+    ("ph_hvac", "heating_systems", "percent_coverage"),
+    ("ph_hvac", "heat_pump_systems", "display_name"),
+    ("ph_hvac", "exhaust_vent_devices", "quantity"),
+    ("ph_hvac", "supportive_devices", "device_type"),
+    ("ph_hvac", "renewable_devices", "percent_coverage"),
+]
+
+
+@pytest.mark.parametrize(("extension", "category", "key"), REQUIRED)
+def test_a_definition_without_a_key_the_reader_needs_is_refused(
+    extension, category, key, json_schema
+) -> None:
+    data = copy.deepcopy(V2)
+    del data["properties"][extension][category][0][key]
+    with pytest.raises(ValidationError):
+        HbjsonModel.validate_python(data)
+    assert not json_schema.is_valid(data)
+
+
 REFUSED: dict[str, tuple[dict, Callable[[dict], object]]] = {
     "later format": (V2, lambda d: [e.update(format_version=3) for e in (_ph(d), _hvac(d))]),
     "v2 without format_version": (
@@ -90,6 +140,8 @@ REFUSED: dict[str, tuple[dict, Callable[[dict], object]]] = {
     ),
     "v2 HB Room without a link": (V2, lambda d: _room(d, "ph_hvac").pop("hot_water_system_id")),
     "v2 HB Room without a segment": (V2, lambda d: _room(d, "ph").update(ph_bldg_segment_id=None)),
+    "v2 HB Room without id_num": (V2, lambda d: _room(d, "ph_hvac").pop("id_num")),
+    "PH Space without volumes": (V2, lambda d: _room(d, "ph")["spaces"][0].pop("volumes")),
     "v2 link listed twice": (
         V2,
         lambda d: _room(d, "ph_hvac").update(heating_system_ids=["id-Heater", "id-Heater"]),
@@ -124,7 +176,6 @@ def test_a_file_that_mixes_or_breaks_the_formats_is_refused(name, json_schema) -
 
 
 def test_every_reference_in_the_openapi_files_resolves() -> None:
-    build_all()
     for name in ("ph-model", "ph-hvac", "ph-energy"):
         text = (ROOT / f"schemas/{name}.json").read_text(encoding="utf-8")
         schemas = json.loads(text)["components"]["schemas"]
