@@ -69,7 +69,7 @@ def test_a_whole_number_may_be_written_as_a_decimal(json_schema) -> None:
 def test_a_validated_model_can_be_validated_and_saved_again(data) -> None:
     model = HbjsonModel.validate_python(data)
     assert HbjsonModel.validate_python(model) is model
-    saved = HbjsonModel.dump_python(model, by_alias=True, exclude_unset=True, warnings="error")
+    saved = HbjsonModel.dump_python(model, exclude_unset=True, warnings="error")
     assert saved == data
 
 
@@ -87,13 +87,17 @@ def test_the_v2_model_needs_an_extension(json_schema) -> None:
 REQUIRED = [
     ("ph", "thermal_bridges", "psi_value"),
     ("ph", "thermal_bridges", "_group_type"),
+    ("ph", "thermal_bridges", "id_num"),
     ("ph_hvac", "ventilation_systems", "supply_ducting"),
     ("ph_hvac", "hot_water_systems", "heaters"),
     ("ph_hvac", "heating_systems", "percent_coverage"),
+    ("ph_hvac", "heating_systems", "user_data"),
     ("ph_hvac", "heat_pump_systems", "display_name"),
+    ("ph_hvac", "heat_pump_systems", "cooling_params"),
     ("ph_hvac", "exhaust_vent_devices", "quantity"),
     ("ph_hvac", "supportive_devices", "device_type"),
-    ("ph_hvac", "renewable_devices", "percent_coverage"),
+    ("ph_hvac", "supportive_devices", "device_class_name"),
+    ("ph_hvac", "renewable_devices", "array_size"),
 ]
 
 

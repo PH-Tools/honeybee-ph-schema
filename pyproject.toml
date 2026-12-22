@@ -11,7 +11,7 @@ requires-python = ">=3.11"
 license = { text = "AGPL-3.0" }
 authors = [{ name = "PH-Tools" }]
 dependencies = [
-  "pydantic>=2.8.0",
+  "pydantic>=2.11.0",
   "pyyaml>=6.0.1",
 ]
 

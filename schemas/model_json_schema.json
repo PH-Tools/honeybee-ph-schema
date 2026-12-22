@@ -576,17 +576,9 @@
           "title": "Set Points"
         },
         "site": {
-          "anyOf": [
-            {
-              "additionalProperties": true,
-              "type": "object"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Site"
+          "additionalProperties": true,
+          "title": "Site",
+          "type": "object"
         },
         "source_energy_factors": {
           "anyOf": [
@@ -658,7 +650,8 @@
         }
       },
       "required": [
-        "identifier"
+        "identifier",
+        "site"
       ],
       "title": "PhBuildingSegmentV1",
       "type": "object"
@@ -798,17 +791,9 @@
           "title": "Set Points"
         },
         "site": {
-          "anyOf": [
-            {
-              "additionalProperties": true,
-              "type": "object"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Site"
+          "additionalProperties": true,
+          "title": "Site",
+          "type": "object"
         },
         "source_energy_factors": {
           "anyOf": [
@@ -879,7 +864,8 @@
         }
       },
       "required": [
-        "identifier"
+        "identifier",
+        "site"
       ],
       "title": "PhBuildingSegmentV2",
       "type": "object"
@@ -1019,17 +1005,9 @@
       "description": "A Heat Pump System. The other fields depend on the type.",
       "properties": {
         "cooling_params": {
-          "anyOf": [
-            {
-              "additionalProperties": true,
-              "type": "object"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Cooling Params"
+          "additionalProperties": true,
+          "title": "Cooling Params",
+          "type": "object"
         },
         "display_name": {
           "anyOf": [
@@ -1082,7 +1060,8 @@
         "identifier",
         "display_name",
         "heat_pump_class_name",
-        "percent_coverage"
+        "percent_coverage",
+        "cooling_params"
       ],
       "title": "PhHeatPumpSystem",
       "type": "object"
@@ -1134,13 +1113,13 @@
               "type": "null"
             }
           ],
-          "default": null,
           "title": "User Data"
         }
       },
       "required": [
         "identifier",
         "display_name",
+        "user_data",
         "heating_type",
         "percent_coverage"
       ],
@@ -1327,7 +1306,7 @@
     },
     "PhRenewableDevice": {
       "additionalProperties": true,
-      "description": "A Renewable Energy Device, such as a PV array.",
+      "description": "A Renewable Energy Device. A PV array is the only type so far.",
       "properties": {
         "array_size": {
           "anyOf": [
@@ -1338,7 +1317,6 @@
               "type": "null"
             }
           ],
-          "default": null,
           "description": "kW",
           "title": "Array Size"
         },
@@ -1419,7 +1397,6 @@
               "type": "null"
             }
           ],
-          "default": null,
           "description": "kWh per year",
           "title": "Photovoltaic Renewable Energy"
         },
@@ -1433,7 +1410,6 @@
               "type": "null"
             }
           ],
-          "default": null,
           "title": "User Data"
         },
         "utilization_factor": {
@@ -1445,15 +1421,18 @@
               "type": "null"
             }
           ],
-          "default": null,
           "title": "Utilization Factor"
         }
       },
       "required": [
         "identifier",
         "display_name",
+        "user_data",
         "device_typename",
-        "percent_coverage"
+        "percent_coverage",
+        "photovoltaic_renewable_energy",
+        "array_size",
+        "utilization_factor"
       ],
       "title": "PhRenewableDevice",
       "type": "object"
@@ -1561,16 +1540,8 @@
           "title": "Annual Period Operation Khrs"
         },
         "device_class_name": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Device Class Name"
+          "title": "Device Class Name",
+          "type": "string"
         },
         "device_type": {
           "anyOf": [
@@ -1673,6 +1644,7 @@
       "required": [
         "identifier",
         "display_name",
+        "device_class_name",
         "device_type",
         "quantity",
         "in_conditioned_space",
@@ -1700,7 +1672,6 @@
               "type": "null"
             }
           ],
-          "default": null,
           "title": "Display Name"
         },
         "fRsi_value": {
@@ -1719,6 +1690,17 @@
           "description": "A ladybug_geometry LineSegment3D or Polyline3D.",
           "title": "Geometry",
           "type": "object"
+        },
+        "id_num": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Id Num"
         },
         "identifier": {
           "minLength": 1,
@@ -1770,12 +1752,14 @@
               "type": "null"
             }
           ],
-          "default": null,
           "title": "User Data"
         }
       },
       "required": [
         "identifier",
+        "display_name",
+        "user_data",
+        "id_num",
         "quantity",
         "_group_type",
         "psi_value",

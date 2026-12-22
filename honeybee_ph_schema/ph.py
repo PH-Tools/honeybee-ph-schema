@@ -22,6 +22,9 @@ ModelPhType = Literal["ModelPhProperties", "ModelPhPropertiesAbridged"]
 class PhThermalBridge(Definition):
     """One Thermal Bridge run."""
 
+    id_num: Integer | None
+    display_name: str | None
+    user_data: dict[str, Any] | None
     quantity: float | None
     group_type: dict[str, Any] = Field(alias="_group_type")
     psi_value: float | None = Field(description="W/mK")
@@ -49,7 +52,7 @@ class PhBuildingSegment(Definition):
     num_floor_levels: float | None = None
     num_dwelling_units: float | None = None
     is_certified: bool | None = None
-    site: dict[str, Any] | None = None
+    site: dict[str, Any]
     source_energy_factors: dict[str, Any] | None = None
     co2e_factors: dict[str, Any] | None = None
     phius_certification: dict[str, Any] | None = None

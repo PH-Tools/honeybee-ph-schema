@@ -24,7 +24,7 @@ class HbjsonObject(BaseModel):
     be present. The check runs in Python and is written to the JSON Schema.
     """
 
-    model_config = ConfigDict(extra="allow", strict=True)
+    model_config = ConfigDict(extra="allow", strict=True, serialize_by_alias=True)
 
     absent_keys: ClassVar[tuple[str, ...]] = ()
 

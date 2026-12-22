@@ -51,6 +51,7 @@ class PhHotWaterSystem(HvacDefinition):
 class PhHeatingSystem(HvacDefinition):
     """A Heating System other than a heat pump. The other fields depend on the type."""
 
+    user_data: dict[str, Any] | None
     heating_type: str = Field(description="Such as 'PhHeatingDirectElectric'.")
     percent_coverage: float | None = Field(description="Fraction, 0 to 1.")
 
@@ -60,7 +61,7 @@ class PhHeatPumpSystem(HvacDefinition):
 
     heat_pump_class_name: str = Field(description="Such as 'PhHeatPumpAnnual'.")
     percent_coverage: float | None = Field(description="Fraction, 0 to 1.")
-    cooling_params: dict[str, Any] | None = None
+    cooling_params: dict[str, Any]
 
 
 class PhExhaustVentDevice(HvacDefinition):
@@ -75,7 +76,7 @@ class PhExhaustVentDevice(HvacDefinition):
 class PhSupportiveDevice(HvacDefinition):
     """A Supportive Device."""
 
-    device_class_name: str | None = None
+    device_class_name: str
     device_type: Integer | None
     quantity: float | None
     in_conditioned_space: bool | None
@@ -86,13 +87,14 @@ class PhSupportiveDevice(HvacDefinition):
 
 
 class PhRenewableDevice(HvacDefinition):
-    """A Renewable Energy Device, such as a PV array."""
+    """A Renewable Energy Device. A PV array is the only type so far."""
 
+    user_data: dict[str, Any] | None
     device_typename: str = Field(description="Such as 'PhPhotovoltaicDevice'.")
     percent_coverage: float | None
-    photovoltaic_renewable_energy: float | None = Field(default=None, description="kWh per year")
-    array_size: float | None = Field(default=None, description="kW")
-    utilization_factor: float | None = None
+    photovoltaic_renewable_energy: float | None = Field(description="kWh per year")
+    array_size: float | None = Field(description="kW")
+    utilization_factor: float | None
     location_type: Integer | None = None
     onsite_utilization_type: Integer | None = None
     offsite_utilization_type: Integer | None = None

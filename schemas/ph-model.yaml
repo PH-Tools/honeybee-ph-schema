@@ -328,12 +328,9 @@ components:
           default: null
           title: Is Certified
         site:
-          anyOf:
-          - additionalProperties: true
-            type: object
-          - type: 'null'
-          default: null
+          additionalProperties: true
           title: Site
+          type: object
         source_energy_factors:
           anyOf:
           - additionalProperties: true
@@ -407,6 +404,7 @@ components:
           title: Thermal Bridges
       required:
       - identifier
+      - site
       title: PhBuildingSegmentV1
       type: object
     PhBuildingSegmentV2:
@@ -450,12 +448,9 @@ components:
           default: null
           title: Is Certified
         site:
-          anyOf:
-          - additionalProperties: true
-            type: object
-          - type: 'null'
-          default: null
+          additionalProperties: true
           title: Site
+          type: object
         source_energy_factors:
           anyOf:
           - additionalProperties: true
@@ -529,6 +524,7 @@ components:
           title: Thermal Bridges
       required:
       - identifier
+      - site
       title: PhBuildingSegmentV2
       type: object
     PhExhaustVentDevice:
@@ -640,17 +636,15 @@ components:
           description: Fraction, 0 to 1.
           title: Percent Coverage
         cooling_params:
-          anyOf:
-          - additionalProperties: true
-            type: object
-          - type: 'null'
-          default: null
+          additionalProperties: true
           title: Cooling Params
+          type: object
       required:
       - identifier
       - display_name
       - heat_pump_class_name
       - percent_coverage
+      - cooling_params
       title: PhHeatPumpSystem
       type: object
     PhHeatingSystem:
@@ -672,7 +666,6 @@ components:
           - additionalProperties: true
             type: object
           - type: 'null'
-          default: null
           title: User Data
         heating_type:
           description: Such as 'PhHeatingDirectElectric'.
@@ -687,6 +680,7 @@ components:
       required:
       - identifier
       - display_name
+      - user_data
       - heating_type
       - percent_coverage
       title: PhHeatingSystem
@@ -799,7 +793,7 @@ components:
       type: object
     PhRenewableDevice:
       additionalProperties: true
-      description: A Renewable Energy Device, such as a PV array.
+      description: A Renewable Energy Device. A PV array is the only type so far.
       properties:
         identifier:
           minLength: 1
@@ -815,7 +809,6 @@ components:
           - additionalProperties: true
             type: object
           - type: 'null'
-          default: null
           title: User Data
         device_typename:
           description: Such as 'PhPhotovoltaicDevice'.
@@ -830,21 +823,18 @@ components:
           anyOf:
           - type: number
           - type: 'null'
-          default: null
           description: kWh per year
           title: Photovoltaic Renewable Energy
         array_size:
           anyOf:
           - type: number
           - type: 'null'
-          default: null
           description: kW
           title: Array Size
         utilization_factor:
           anyOf:
           - type: number
           - type: 'null'
-          default: null
           title: Utilization Factor
         location_type:
           anyOf:
@@ -867,8 +857,12 @@ components:
       required:
       - identifier
       - display_name
+      - user_data
       - device_typename
       - percent_coverage
+      - photovoltaic_renewable_energy
+      - array_size
+      - utilization_factor
       title: PhRenewableDevice
       type: object
     PhSpace:
@@ -943,11 +937,8 @@ components:
           default: null
           title: User Data
         device_class_name:
-          anyOf:
-          - type: string
-          - type: 'null'
-          default: null
           title: Device Class Name
+          type: string
         device_type:
           anyOf:
           - type: integer
@@ -988,6 +979,7 @@ components:
       required:
       - identifier
       - display_name
+      - device_class_name
       - device_type
       - quantity
       - in_conditioned_space
@@ -1007,15 +999,18 @@ components:
           anyOf:
           - type: string
           - type: 'null'
-          default: null
           title: Display Name
         user_data:
           anyOf:
           - additionalProperties: true
             type: object
           - type: 'null'
-          default: null
           title: User Data
+        id_num:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Id Num
         quantity:
           anyOf:
           - type: number
@@ -1049,6 +1044,9 @@ components:
           type: object
       required:
       - identifier
+      - display_name
+      - user_data
+      - id_num
       - quantity
       - _group_type
       - psi_value
